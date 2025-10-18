@@ -1,6 +1,14 @@
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { ArrowRight, Search } from 'lucide-react';
+import {
+  ArrowRight,
+  Search,
+  Puzzle,
+  TrendingUp,
+  Lightbulb,
+  BarChartBig,
+  Compass,
+} from 'lucide-react';
 import Logo from '@/components/common/logo';
 import RocketAnimation from '@/components/common/rocket-animation';
 
@@ -61,8 +69,85 @@ export default function Home() {
               </p>
             </div>
             <div className="mt-12">
-              <Button size="lg" variant="outline" className="text-lg">
-                <Search className="mr-2 h-5 w-5" /> Explore the Platform
+              <Button asChild size="lg" variant="outline" className="text-lg">
+                <Link href="/assessment">
+                  <Search className="mr-2 h-5 w-5" /> Explore the Platform
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works Section */}
+      <section className="py-16 md:py-24 bg-background/50">
+        <div className="container mx-auto px-4">
+          <div className="mx-auto max-w-5xl text-center">
+            <h2 className="text-3xl font-bold tracking-tight md:text-4xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
+              How It Works
+            </h2>
+            <p className="mt-4 text-lg text-foreground/70">
+              A simple, four-step process to AI governance maturity.
+            </p>
+
+            <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-4">
+              {/* Step 1 */}
+              <div className="flex flex-col items-center text-center">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
+                  <Puzzle className="h-8 w-8" />
+                </div>
+                <h3 className="mt-4 text-lg font-semibold text-foreground">
+                  Take a Guided Assessment
+                </h3>
+                <p className="mt-2 text-sm text-foreground/70">
+                  Answer short, outcome-based questions about your organization’s AI practices.
+                </p>
+              </div>
+
+              {/* Step 2 */}
+              <div className="flex flex-col items-center text-center">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
+                  <TrendingUp className="h-8 w-8" />
+                </div>
+                <h3 className="mt-4 text-lg font-semibold text-foreground">
+                  Get Your Real-Time Maturity Score
+                </h3>
+                <p className="mt-2 text-sm text-foreground/70">
+                  Instantly see how your AI systems perform across trust, ethics, security, and governance dimensions.
+                </p>
+              </div>
+
+              {/* Step 3 */}
+              <div className="flex flex-col items-center text-center">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
+                  <Lightbulb className="h-8 w-8" />
+                </div>
+                <h3 className="mt-4 text-lg font-semibold text-foreground">
+                  Receive Actionable Insights
+                </h3>
+                <p className="mt-2 text-sm text-foreground/70">
+                  Get tailored recommendations mapped to frameworks like NIST, ISO, and the EU AI Act.
+                </p>
+              </div>
+
+              {/* Step 4 */}
+              <div className="flex flex-col items-center text-center">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
+                  <BarChartBig className="h-8 w-8" />
+                </div>
+                <h3 className="mt-4 text-lg font-semibold text-foreground">
+                  Visualize & Share Results
+                </h3>
+                <p className="mt-2 text-sm text-foreground/70">
+                  Generate interactive radar charts and one-page reports for leadership, audit, and compliance teams.
+                </p>
+              </div>
+            </div>
+            <div className="mt-16">
+              <Button asChild size="lg" className="bg-gradient-to-r from-primary/80 to-accent/80 text-lg font-bold text-primary-foreground transition-all duration-300 hover:scale-105 hover:shadow-lg hover:from-primary hover:to-accent">
+                <Link href="/assessment">
+                  <Compass className="mr-2 h-5 w-5" /> Start My Assessment
+                </Link>
               </Button>
             </div>
           </div>
