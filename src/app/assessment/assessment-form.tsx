@@ -25,9 +25,10 @@ import {
 } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
 import { domains, questions } from '@/lib/data';
-import type { Answer, Question as QuestionType, UserInfo } from '@/lib/types';
+import type { Answer, Question as QuestionType, UserInfo, AssessmentResult } from '@/lib/types';
 import QuestionCard from './question-card';
 import { ArrowLeft, ArrowRight, Send } from 'lucide-react';
+import { generateActionableRecommendations } from '@/ai/flows/generate-actionable-recommendations';
 
 const userInfoSchema = z.object({
   companyName: z.string().min(2, 'Company name is required.'),
@@ -44,7 +45,6 @@ const answersSchema = z.object({
     z.object({
       questionId: z.string(),
       score: z.number().min(1).max(5),
-      comment: z.string().optional(),
     })
   ),
 });
@@ -56,6 +56,7 @@ type FormValues = z.infer<typeof formSchema>;
 export default function AssessmentForm() {
   const [step, setStep] = useState(1);
   const [selectedDomainId, setSelectedDomainId] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const router = useRouter();
   const { toast } = useToast();
 
@@ -85,7 +86,7 @@ export default function AssessmentForm() {
           'answers',
           questions
             .filter((q) => q.domainId === newDomainId)
-            .map((q) => ({ questionId: q.id, score: 3, comment: '' }))
+            .map((q) => ({ questionId: q.id, score: 3 }))
         );
       }
     }
@@ -107,14 +108,102 @@ export default function AssessmentForm() {
 
   const prevStep = () => setStep((prev) => prev - 1);
 
-  const onSubmit = (data: FormValues) => {
-    console.log('Assessment Submitted:', data);
-    toast({
-      title: 'Assessment Submitted!',
-      description: 'Redirecting to your dashboard...',
+  const calculateResults = async (data: FormValues) => {
+    const scores = domains.map(domain => {
+      const domainQuestions = questions.filter(q => q.domainId === domain.id);
+      const domainAnswers = data.answers.filter(ans => domainQuestions.some(q => q.id === ans.questionId));
+      
+      let totalScore = 0;
+      let totalWeight = 0;
+      
+      domainQuestions.forEach(q => {
+        const answer = domainAnswers.find(a => a.questionId === q.id);
+        const score = answer ? answer.score : 0; // Default to 0 if not answered, though form validates it.
+        totalScore += ((score -1) / 4) * 100; // Scale 1-5 to 0-100
+      });
+      
+      const averageScore = domainQuestions.length > 0 ? totalScore / domainQuestions.length : 0;
+      
+      return {
+        domainId: domain.id,
+        domainName: domain.name,
+        score: averageScore,
+      };
     });
-    // In a real app, you'd save data to Firestore and get a result ID
-    router.push('/dashboard');
+
+    const overallMaturity = scores.reduce((acc, s) => acc + s.score, 0) / scores.length;
+
+    let maturityLevel: AssessmentResult['maturityLevel'] = 'Ad-hoc';
+    if (overallMaturity > 80) maturityLevel = 'Optimized';
+    else if (overallMaturity > 60) maturityLevel = 'Managed';
+    else if (overallMaturity > 40) maturityLevel = 'Defined';
+    else if (overallMaturity > 20) maturityLevel = 'Developing';
+
+    // Generate recommendations only for domains with score < 70
+    const recommendations = [];
+    for (const score of scores) {
+        if (score.score < 70) {
+            try {
+                const aiResult = await generateActionableRecommendations({
+                    domainName: score.domainName,
+                    maturityScore: score.score,
+                    assessmentResponses: JSON.stringify(data.answers),
+                });
+                recommendations.push({
+                    domainId: score.domainId,
+                    domainName: score.domainName,
+                    recommendations: aiResult.recommendations,
+                });
+            } catch (error) {
+                console.error(`Failed to generate recommendations for ${score.domainName}`, error);
+            }
+        }
+    }
+
+    return { scores, overallMaturity, maturityLevel, recommendations };
+  };
+
+  const onSubmit = async (data: FormValues) => {
+    setIsSubmitting(true);
+    toast({
+        title: 'Analyzing your results...',
+        description: 'This may take a moment. Please wait.',
+    });
+
+    try {
+      const { scores, overallMaturity, maturityLevel, recommendations } = await calculateResults(data);
+      
+      const finalResult: AssessmentResult = {
+        id: `res_${Date.now()}`,
+        userInfo: {
+          companyName: data.companyName,
+          contactEmail: data.contactEmail,
+          phoneNumber: data.phoneNumber,
+        },
+        scores,
+        overallMaturity,
+        maturityLevel,
+        recommendations,
+        createdAt: new Date().toISOString(),
+      };
+
+      localStorage.setItem('latestAssessmentResult', JSON.stringify(finalResult));
+      
+      console.log('Assessment Submitted:', finalResult);
+      toast({
+        title: 'Assessment Submitted!',
+        description: 'Redirecting to your dashboard...',
+      });
+      router.push('/dashboard');
+    } catch (error) {
+        console.error('Failed to process assessment:', error);
+        toast({
+            variant: 'destructive',
+            title: 'An error occurred',
+            description: 'Could not process your assessment. Please try again.',
+        });
+        setIsSubmitting(false);
+    }
   };
 
   return (
@@ -215,19 +304,19 @@ export default function AssessmentForm() {
 
         <div className="flex justify-between pt-8">
           {step > 1 && (
-            <Button type="button" variant="outline" onClick={prevStep}>
+            <Button type="button" variant="outline" onClick={prevStep} disabled={isSubmitting}>
               <ArrowLeft className="mr-2 h-4 w-4" /> Previous
             </Button>
           )}
           <div className="flex-grow" />
           {step < totalSteps && (
-            <Button type="button" onClick={nextStep}>
+            <Button type="button" onClick={nextStep} disabled={!selectedDomainId}>
               Next <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
           )}
           {step === totalSteps && (
-            <Button type="submit" className="bg-gradient-to-r from-primary to-accent text-primary-foreground">
-              Submit Assessment <Send className="ml-2 h-4 w-4" />
+            <Button type="submit" className="bg-gradient-to-r from-primary to-accent text-primary-foreground" disabled={isSubmitting}>
+              {isSubmitting ? 'Submitting...' : 'Submit Assessment'} <Send className="ml-2 h-4 w-4" />
             </Button>
           )}
         </div>
