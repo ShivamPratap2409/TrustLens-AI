@@ -24,7 +24,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
       </head>
-      <body className={cn('font-body antialiased', inter.variable, lexend.variable)}>
+      <body className={cn('font-body antialiased tech-grid-bg', inter.variable, lexend.variable)}>
         <main className="relative z-10">{children}</main>
         <Toaster />
       </body>

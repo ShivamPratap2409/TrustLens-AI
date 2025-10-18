@@ -114,7 +114,7 @@ export default function Home() {
   return (
     <>
       <Header />
-      <div id="home" className="flex min-h-screen w-full flex-col items-center justify-center p-4 relative overflow-hidden tech-grid-bg">
+      <div id="home" className="flex min-h-screen w-full flex-col items-center justify-center p-4 relative overflow-hidden animated-gradient-bg">
         <RocketAnimation />
         <Lensflare />
         <div className="relative z-10 flex w-full max-w-4xl flex-col items-center p-8 md:p-12 text-center">
@@ -143,7 +143,7 @@ export default function Home() {
           </Button>
         </div>
       </div>
-      <section id="about" className="py-16 md:py-24 bg-background/50 tech-grid-bg relative overflow-hidden">
+      <section id="about" className="py-16 md:py-24 bg-background/50 relative overflow-hidden">
         <div className="container mx-auto px-4 relative z-10">
           <div className="mx-auto max-w-5xl text-center">
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
@@ -222,7 +222,7 @@ export default function Home() {
       </section>
 
       {/* How It Works Section */}
-      <section id="how-it-works" className="py-16 md:py-24 bg-background/50 tech-grid-bg">
+      <section id="how-it-works" className="py-16 md:py-24 bg-background/50">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-5xl text-center">
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
@@ -244,7 +244,7 @@ export default function Home() {
                     <div className={`timeline-node absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-primary/20 bg-primary/10 text-primary transition-all duration-300 group-hover:scale-110 group-hover:border-primary group-hover:shadow-[0_0_15px_theme(colors.primary/0.5)]`}>
                       <Icon className="h-7 w-7" />
                     </div>
-                    <div className={`timeline-content glass-card glow-border w-full md:w-[calc(50%-4rem)] lg:w-[calc(40%-4rem)] p-6 ${isEven ? 'md:mr-[50%]' : 'md:ml-[50%]'}`}>
+                    <div className={`timeline-content glass-card glow-border w-full md:w-[calc(40%)] p-6 ${isEven ? 'md:mr-[calc(50%+2rem)]' : 'md:ml-[calc(50%+2rem)]'}`}>
                       <h3 className="text-lg font-semibold text-foreground">{step.title}</h3>
                       <p className="mt-2 text-sm text-foreground/70">{step.description}</p>
                     </div>
@@ -265,7 +265,7 @@ export default function Home() {
       </section>
 
       {/* Testimonials Section */}
-      <section id="testimonials" className="py-16 md:py-24 bg-background tech-grid-bg">
+      <section id="testimonials" className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-5xl text-center">
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
@@ -304,7 +304,7 @@ export default function Home() {
       </section>
 
       {/* Let's Connect Section */}
-      <section id="connect" className="py-16 md:py-24 bg-background/80 tech-grid-bg">
+      <section id="connect" className="py-16 md:py-24 bg-background/80">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-4xl font-bold tracking-tight md:text-5xl">
