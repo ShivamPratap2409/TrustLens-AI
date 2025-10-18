@@ -107,9 +107,9 @@ export default function Home() {
 
           <p className="mt-4 max-w-2xl text-base text-foreground/70">
             An AI Governance and Maturity Assessment tool that helps
-            organizations evaluate, improve, and report on the trustworthiness,
-            ethics, and compliance of their AI systems — aligned with NIST AI
-            RMF, ISO 42001, and the EU AI Act.
+            organizations measure and improve the trust, ethics, and compliance
+            of their AI systems—aligned with NIST AI RMF, ISO 42001, and the EU
+            AI Act.
           </p>
 
           <Button
