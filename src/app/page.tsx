@@ -86,6 +86,29 @@ const testimonials = [
     },
 ];
 
+const howItWorksSteps = [
+  {
+    icon: Puzzle,
+    title: 'Take a Guided Assessment',
+    description: 'Answer short, outcome-based questions about your organization’s AI practices.',
+  },
+  {
+    icon: TrendingUp,
+    title: 'Get Your Real-Time Maturity Score',
+    description: 'Instantly see how your AI systems perform across trust, ethics, security, and governance dimensions.',
+  },
+  {
+    icon: Lightbulb,
+    title: 'Receive Actionable Insights',
+    description: 'Get tailored recommendations mapped to frameworks like NIST, ISO, and the EU AI Act.',
+  },
+  {
+    icon: BarChartBig,
+    title: 'Visualize & Share Results',
+    description: 'Generate interactive radar charts and one-page reports for leadership, audit, and compliance teams.',
+  },
+];
+
 
 export default function Home() {
   return (
@@ -208,67 +231,35 @@ export default function Home() {
             <p className="mt-4 text-lg text-foreground/70">
               A simple, four-step process to AI governance maturity.
             </p>
+          </div>
 
-            <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-4">
-              {/* Step 1 */}
-              <div className="flex flex-col items-center text-center">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
-                  <Puzzle className="h-8 w-8" />
-                </div>
-                <h3 className="mt-4 text-lg font-semibold text-foreground">
-                  Take a Guided Assessment
-                </h3>
-                <p className="mt-2 text-sm text-foreground/70">
-                  Answer short, outcome-based questions about your organization’s AI practices.
-                </p>
-              </div>
-
-              {/* Step 2 */}
-              <div className="flex flex-col items-center text-center">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
-                  <TrendingUp className="h-8 w-8" />
-                </div>
-                <h3 className="mt-4 text-lg font-semibold text-foreground">
-                  Get Your Real-Time Maturity Score
-                </h3>
-                <p className="mt-2 text-sm text-foreground/70">
-                  Instantly see how your AI systems perform across trust, ethics, security, and governance dimensions.
-                </p>
-              </div>
-
-              {/* Step 3 */}
-              <div className="flex flex-col items-center text-center">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
-                  <Lightbulb className="h-8 w-8" />
-                </div>
-                <h3 className="mt-4 text-lg font-semibold text-foreground">
-                  Receive Actionable Insights
-                </h3>
-                <p className="mt-2 text-sm text-foreground/70">
-                  Get tailored recommendations mapped to frameworks like NIST, ISO, and the EU AI Act.
-                </p>
-              </div>
-
-              {/* Step 4 */}
-              <div className="flex flex-col items-center text-center">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
-                  <BarChartBig className="h-8 w-8" />
-                </div>
-                <h3 className="mt-4 text-lg font-semibold text-foreground">
-                  Visualize & Share Results
-                </h3>
-                <p className="mt-2 text-sm text-foreground/70">
-                  Generate interactive radar charts and one-page reports for leadership, audit, and compliance teams.
-                </p>
-              </div>
+          <div className="relative mt-16">
+            <div className="timeline-axis absolute left-1/2 top-0 h-full w-0.5 -translate-x-1/2 bg-primary/20" />
+            <div className="space-y-16">
+              {howItWorksSteps.map((step, index) => {
+                const isEven = index % 2 === 0;
+                const Icon = step.icon;
+                return (
+                  <div key={index} className="timeline-item group relative flex items-center">
+                    <div className={`timeline-node absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-primary/20 bg-primary/10 text-primary transition-all duration-300 group-hover:scale-110 group-hover:border-primary group-hover:shadow-[0_0_15px_theme(colors.primary/0.5)]`}>
+                      <Icon className="h-7 w-7" />
+                    </div>
+                    <div className={`timeline-content glass-card glow-border w-[calc(50%-4rem)] p-6 ${isEven ? 'mr-auto' : 'ml-auto'}`}>
+                      <h3 className="text-lg font-semibold text-foreground">{step.title}</h3>
+                      <p className="mt-2 text-sm text-foreground/70">{step.description}</p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-            <div className="mt-16">
-              <Button asChild size="lg" className="bg-gradient-to-r from-primary/80 to-accent/80 text-lg font-bold text-primary-foreground transition-all duration-300 hover:scale-105 hover:shadow-lg hover:from-primary hover:to-accent">
-                <Link href="/assessment">
-                  <Compass className="mr-2 h-5 w-5" /> Start My Assessment
-                </Link>
-              </Button>
-            </div>
+          </div>
+
+          <div className="mt-16 text-center">
+            <Button asChild size="lg" className="bg-gradient-to-r from-primary/80 to-accent/80 text-lg font-bold text-primary-foreground transition-all duration-300 hover:scale-105 hover:shadow-lg hover:from-primary hover:to-accent">
+              <Link href="/assessment">
+                <Compass className="mr-2 h-5 w-5" /> Start My Assessment
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
