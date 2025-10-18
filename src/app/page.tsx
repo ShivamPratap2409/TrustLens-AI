@@ -143,7 +143,7 @@ export default function Home() {
               Who Can Use This?
             </h2>
             <p className="mt-4 text-lg text-foreground/70">
-              Designed for every stakeholder shaping responsible AI.
+              Designed for every stakeholder shaping responsible AI. Hover over a card to see more.
             </p>
             <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
               {[
@@ -168,16 +168,28 @@ export default function Home() {
                   description: 'Ensure your AI aligns with regulatory and ethical standards.',
                 },
               ].map((role, index) => (
-                <div key={index} className="glass-card glow-border flex flex-col items-center text-center p-6">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
-                    {role.icon}
+                <div key={index} className="group h-48 [perspective:1000px]">
+                  <div className="relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)]">
+                    {/* Front Face */}
+                    <div className="absolute inset-0 [backface-visibility:hidden]">
+                      <div className="glass-card glow-border flex h-full flex-col items-center justify-center text-center p-6">
+                        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary mb-4">
+                          {role.icon}
+                        </div>
+                        <h3 className="text-lg font-semibold text-foreground">
+                          {role.title}
+                        </h3>
+                      </div>
+                    </div>
+                    {/* Back Face */}
+                    <div className="absolute inset-0 h-full w-full rounded-xl bg-card/60 px-6 py-4 text-center text-slate-200 [transform:rotateY(180deg)] [backface-visibility:hidden]">
+                       <div className="flex h-full flex-col items-center justify-center">
+                        <p className="text-base text-foreground/80">
+                          {role.description}
+                        </p>
+                      </div>
+                    </div>
                   </div>
-                  <h3 className="mt-4 text-lg font-semibold text-foreground">
-                    {role.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-foreground/70">
-                    {role.description}
-                  </p>
                 </div>
               ))}
             </div>
@@ -332,3 +344,5 @@ export default function Home() {
     </>
   );
 }
+
+    
