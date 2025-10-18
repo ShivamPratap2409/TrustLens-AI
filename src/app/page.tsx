@@ -98,7 +98,7 @@ export default function Home() {
           <Logo />
 
           <h1 className="mt-8 text-5xl font-extrabold tracking-tight md:text-7xl bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent whitespace-nowrap font-headline">
-            TrustLens AI
+            Strengthen your AI system
           </h1>
 
           <p className="mt-6 text-lg md:text-xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent whitespace-nowrap">
