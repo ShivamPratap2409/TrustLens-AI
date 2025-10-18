@@ -8,7 +8,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-body' });
 const lexend = Lexend({ subsets: ['latin'], variable: '--font-headline' });
 
 export const metadata: Metadata = {
-  title: 'TrustLens AI',
+  title: 'TrustLens.ai',
   description: 'Measure, visualize, and strengthen the trust in your AI systems.',
 };
 

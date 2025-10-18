@@ -45,7 +45,7 @@ export default function DashboardLayout({
           <div className="flex items-center gap-2">
             <ShieldCheck className="size-8 text-primary" />
             <h2 className="text-xl font-bold tracking-tight text-foreground group-data-[collapsible=icon]:hidden">
-              TrustLens AI
+              TrustLens.ai
             </h2>
           </div>
         </SidebarHeader>

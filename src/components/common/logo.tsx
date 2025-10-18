@@ -5,7 +5,7 @@ const Logo = () => {
     <div className="flex items-center gap-2">
       <ShieldCheck className="h-6 w-6 text-primary" />
       <h2 className="text-lg font-bold tracking-tight text-foreground">
-        TrustLens AI
+        TrustLens.ai
       </h2>
     </div>
   );
