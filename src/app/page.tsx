@@ -21,7 +21,7 @@ export default function Home() {
           </p>
 
           <p className="mt-6 max-w-2xl text-base text-foreground/70">
-            AI Governance and Maturity Assessment tool that helps organizations evaluate, improve, and report the trustworthiness, ethics, and compliance of their AI systems — aligned with NIST AI RMF, ISO 42001, and the EU AI Act.
+            TrustLens AI is an AI Governance and Maturity Assessment tool that helps organizations evaluate, improve, and report on the trustworthiness, ethics, and compliance of their AI systems, aligning with standards like the NIST AI RMF, ISO 42001, and the EU AI Act.
           </p>
 
           <Button
