@@ -97,7 +97,7 @@ export default function Home() {
         <div className="relative z-10 flex w-full max-w-4xl flex-col items-center p-8 md:p-12 text-center">
           <Logo />
 
-          <h1 className="mt-8 text-5xl font-extrabold tracking-tight md:text-7xl bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent whitespace-nowrap font-headline">
+          <h1 className="mt-8 text-4xl font-extrabold tracking-tight md:text-6xl bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent whitespace-nowrap font-headline">
             Strengthen your AI system
           </h1>
 
