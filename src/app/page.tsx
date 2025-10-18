@@ -106,10 +106,7 @@ export default function Home() {
           </p>
 
           <p className="mt-4 max-w-2xl text-base text-foreground/70">
-            An AI Governance and Maturity Assessment tool that helps
-            organizations measure and improve the trust, ethics, and compliance
-            of their AI systems—aligned with NIST AI RMF, ISO 42001, and the EU
-            AI Act.
+            An AI Governance and Maturity Assessment tool that helps organizations measure and improve the trust, ethics, and compliance of their AI systems—aligned with NIST AI RMF, ISO 42001, and the EU AI Act.
           </p>
 
           <Button
@@ -283,7 +280,7 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-5xl text-center">
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
-              Designed for Every Role in Responsible AI
+              Who Can Use This?
             </h2>
             <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
               {[
