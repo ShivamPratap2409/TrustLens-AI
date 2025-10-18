@@ -3,9 +3,8 @@
 import { useFormContext } from 'react-hook-form';
 import type { Question } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { FormControl, FormField, FormItem, FormLabel } from '@/components/ui/form';
 import { Slider } from '@/components/ui/slider';
-import { Textarea } from '@/components/ui/textarea';
 import { Info } from 'lucide-react';
 
 interface QuestionCardProps {
@@ -59,19 +58,6 @@ export default function QuestionCard({ question, index }: QuestionCardProps) {
                 <span>5 (Optimized)</span>
               </div>
               <p className="text-center font-medium text-accent pt-1">{maturityLevels[value]}</p>
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={control}
-          name={`answers.${index}.comment`}
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Additional Context (Optional)</FormLabel>
-              <FormControl>
-                <Textarea placeholder="Provide any additional comments or evidence links..." {...field} />
-              </FormControl>
-              <FormMessage />
             </FormItem>
           )}
         />
