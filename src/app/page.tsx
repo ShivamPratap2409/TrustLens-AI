@@ -124,11 +124,14 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
-              What is TrustLens AI?
+              About
             </h2>
             <div className="mt-8 space-y-6 text-left text-lg text-foreground/80">
               <p>
-                TrustLens AI is a no-code AI Governance and Maturity Assessment platform designed to help organizations measure, visualize, and continuously improve the trust in their AI systems.
+                TrustLens AI™ is a AI Governance and Maturity Assessment platform that empowers organizations to measure, visualize, and continuously enhance the trustworthiness of their AI systems.
+              </p>
+              <p>
+                In today’s AI-driven world, businesses face growing pressure to ensure that their AI solutions are ethical, secure, transparent, and compliant with global standards. TrustLens AI bridges the gap between technical performance and responsible governance — giving decision-makers a clear, data-backed view of their AI maturity.
               </p>
               <p>
                 Using outcome-based assessments and industry frameworks like the NIST AI Risk Management Framework (RMF), ISO 42001, and the EU AI Act, TrustLens AI provides:
@@ -141,13 +144,6 @@ export default function Home() {
               <p>
                 Our goal is to make AI governance simple, visual, and accessible — enabling every organization to build ethical, transparent, and compliant AI systems.
               </p>
-            </div>
-            <div className="mt-12">
-              <Button asChild size="lg" variant="outline" className="text-lg text-white border-white/50 hover:bg-white/10 hover:text-white">
-                <Link href="/assessment">
-                  <Search className="mr-2 h-5 w-5" /> Explore the Platform
-                </Link>
-              </Button>
             </div>
           </div>
         </div>
