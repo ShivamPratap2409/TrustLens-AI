@@ -13,11 +13,11 @@ export default function Home() {
           <Logo />
 
           <h1 className="mt-8 text-5xl font-extrabold tracking-tight md:text-7xl bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent whitespace-nowrap font-headline">
-            Strengthen AI Systems
+            Build Trust in AI
           </h1>
 
-          <p className="mt-6 text-lg md:text-xl whitespace-nowrap bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
-            Measure, visualize, and strengthen the trust in your AI systems.
+          <p className="mt-6 text-lg md:text-xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent whitespace-nowrap">
+            Measure, visualize, and strengthen your AI systems.
           </p>
 
           <p className="mt-4 max-w-2xl text-base text-foreground/70">
@@ -46,23 +46,23 @@ export default function Home() {
             </h2>
             <div className="mt-8 space-y-6 text-left text-lg text-foreground/80">
               <p>
-                TrustLens AI™ is a no-code AI Governance and Maturity Assessment platform designed to help organizations measure, visualize, and continuously improve the trust in their AI systems.
+                TrustLens AI is a no-code AI Governance and Maturity Assessment platform designed to help organizations measure, visualize, and continuously improve the trust in their AI systems.
               </p>
               <p>
                 Using outcome-based assessments and industry frameworks like the NIST AI Risk Management Framework (RMF), ISO 42001, and the EU AI Act, TrustLens AI provides:
               </p>
               <ul className="list-disc list-inside space-y-2 pl-4 text-primary">
                 <li><span className="text-foreground/80">Real-time maturity scoring</span></li>
-                <li><span className="text-foreground/80">Actionable recommendations</span></li>
+                <li><span className="text-foreground/80">Actionable, AI-powered recommendations</span></li>
                 <li><span className="text-foreground/80">Beautiful dashboards and one-click PDF reports</span></li>
               </ul>
               <p>
-                Our goal is to make AI governance simple, visual, and accessible — enabling every organization to build ethical, transparent, and compliant AI systems without coding or technical complexity.
+                Our goal is to make AI governance simple, visual, and accessible — enabling every organization to build ethical, transparent, and compliant AI systems.
               </p>
             </div>
             <div className="mt-12">
               <Button size="lg" variant="outline" className="text-lg">
-                <Search className="mr-2 h-5 w-5" /> Learn More About the Platform
+                <Search className="mr-2 h-5 w-5" /> Explore the Platform
               </Button>
             </div>
           </div>
