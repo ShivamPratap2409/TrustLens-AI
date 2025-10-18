@@ -312,12 +312,6 @@ export default function Home() {
             <p className="mt-6 text-lg text-foreground/70">
               let's build something great together!
             </p>
-            <p className="mt-8 text-base text-foreground/80">
-              Please directly DM me on{' '}
-              <a href="#" className="text-primary hover:underline font-semibold">LinkedIn</a>,{' '}
-              <a href="#" className="text-primary hover:underline font-semibold">WhatsApp</a>, or{' '}
-              <a href="#" className="text-primary hover:underline font-semibold">Mail</a>.
-            </p>
             <div className="mt-8 flex justify-center gap-6">
               <Link href="#" className="text-foreground/70 hover:text-primary transition-colors">
                 <Linkedin className="h-7 w-7" />
