@@ -131,7 +131,7 @@ export default function Home() {
             </h2>
             <div className="mt-8 space-y-6 text-left text-lg text-foreground/80">
               <p>
-               In today’s AI-driven world, businesses face growing pressure to ensure that their AI solutions are ethical, secure, transparent, and compliant with global standards. TrustLens.ai™ bridges the gap between technical performance and responsible governance — giving decision-makers a clear, data-backed view of their AI maturity.
+               In today’s AI-driven world, businesses face growing pressure to ensure that their AI solutions are ethical, secure, transparent, and compliant with global standards. TrustLens.ai™ bridges the gap between technical performance and responsible governance giving decision-makers a clear, data-backed view of their AI maturity.
               </p>
               <ul className="space-y-4 pl-4">
                 <li className="flex items-start gap-3">
@@ -148,7 +148,7 @@ export default function Home() {
                 </li>
               </ul>
               <p>
-               Our goal is simple: to make AI governance visual, intelligent, and accessible — empowering every organization to build ethical, transparent, and compliant AI systems.
+               Our goal: to make AI governance visual, intelligent, and accessible empowering every organization to build ethical, transparent, and compliant AI systems.
               </p>
             </div>
           </div>
