@@ -113,7 +113,13 @@ body {
 
 @layer components {
   .glass-card {
-    @apply bg-card/70 backdrop-blur-lg border border-primary/10 rounded-2xl shadow-lg;
+    @apply relative bg-card/60 backdrop-blur-xl rounded-2xl shadow-lg;
+  }
+  
+  .glass-card::before {
+    @apply content-[''] absolute -inset-px rounded-2xl;
+    background: linear-gradient(45deg, theme(colors.primary / 0.2), theme(colors.accent / 0.2));
+    z-index: -1;
   }
 }
 
