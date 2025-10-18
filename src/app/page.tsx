@@ -14,6 +14,9 @@ import {
   Scale,
   Cpu,
   Shield,
+  Linkedin,
+  Github,
+  Mail,
 } from 'lucide-react';
 import Logo from '@/components/common/logo';
 import RocketAnimation from '@/components/common/rocket-animation';
@@ -32,7 +35,8 @@ const testimonials = [
       title: "Chief Compliance Officer, Healthcare Startup"
     },
     {
-      quote: "The dashboard visualization is brilliant. It gave our leadership a clear, data-backed view of where we stand on AI ethics and transparency.",_id: "Arvind Kumar",
+      quote: "The dashboard visualization is brilliant. It gave our leadership a clear, data-backed view of where we stand on AI ethics and transparency.",
+      name: "Arvind Kumar",
       title: "Chief Technology Officer (CTO), InfoTrust Systems Pvt. Ltd."
     },
     {
@@ -93,7 +97,7 @@ export default function Home() {
         <div className="relative z-10 flex w-full max-w-4xl flex-col items-center p-8 md:p-12 text-center">
           <Logo />
 
-          <h1 className="mt-8 text-4xl font-extrabold tracking-tight md:text-6xl bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent whitespace-nowrap font-headline">
+          <h1 className="mt-8 text-4xl font-extrabold tracking-tight md:text-5xl bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent whitespace-nowrap font-headline">
             Strengthen your AI system
           </h1>
 
@@ -127,18 +131,6 @@ export default function Home() {
                In today’s AI-driven world, businesses face growing pressure to ensure that their AI solutions are ethical, secure, transparent, and compliant with global standards. TrustLens.ai™ bridges the gap between technical performance and responsible governance giving decision-makers a clear, data-backed view of their AI maturity.
               </p>
               <ul className="space-y-4 pl-4">
-                <li className="flex items-start gap-3">
-                  <span className="text-primary pt-1">⚙️</span>
-                  <span><span className="font-semibold">Real-time maturity scoring</span></span>
-                </li>
-                 <li className="flex items-start gap-3">
-                  <span className="text-primary pt-1">💡</span>
-                  <span><span className="font-semibold">Actionable, AI-powered recommendations</span></span>
-                </li>
-                 <li className="flex items-start gap-3">
-                  <span className="text-primary pt-1">📊</span>
-                  <span><span className="font-semibold">Dashboards and one-click PDF reports</span></span>
-                </li>
               </ul>
               <p>
                Our goal: to make AI governance visual, intelligent, and accessible empowering every organization to build ethical, transparent, and compliant AI systems.
@@ -305,6 +297,40 @@ export default function Home() {
                   </div>
                 ))}
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Let's Connect Section */}
+      <section id="connect" className="py-16 md:py-24 bg-background/80 tech-grid-bg">
+        <div className="container mx-auto px-4">
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 className="text-4xl font-bold tracking-tight md:text-5xl">
+              Let's Connect
+            </h2>
+            <p className="mt-6 text-lg text-foreground/70">
+              If you're working with Azure, AWS, GCP, or OCI and need help managing or improving your cloud setup, I'd love to connect. Open to collaborations and idea sharing—let's build something great together!
+            </p>
+            <p className="mt-8 text-base text-foreground/80">
+              Please directly DM me on{' '}
+              <a href="#" className="text-primary hover:underline font-semibold">LinkedIn</a>,{' '}
+              <a href="#" className="text-primary hover:underline font-semibold">WhatsApp</a>, or{' '}
+              <a href="#" className="text-primary hover:underline font-semibold">Mail</a>.
+            </p>
+            <div className="mt-8 flex justify-center gap-6">
+              <Link href="#" className="text-foreground/70 hover:text-primary transition-colors">
+                <Linkedin className="h-7 w-7" />
+              </Link>
+              <Link href="#" className="text-foreground/70 hover:text-primary transition-colors">
+                <Github className="h-7 w-7" />
+              </Link>
+              <Link href="#" className="text-foreground/70 hover:text-primary transition-colors">
+                <Mail className="h-7 w-7" />
+              </Link>
+              <Link href="#" className="text-foreground/70 hover:text-primary transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+              </Link>
             </div>
           </div>
         </div>
