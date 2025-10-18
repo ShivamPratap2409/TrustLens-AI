@@ -237,10 +237,10 @@ body {
 
   /* "How It Works" Timeline Styles */
   .timeline-item:nth-child(even) .timeline-content {
-    @apply md:ml-auto md:mr-0;
+    @apply md:text-right;
   }
   .timeline-item:nth-child(odd) .timeline-content {
-    @apply md:mr-auto md:ml-0;
+    @apply md:text-left;
   }
 
   @media (max-width: 767px) {
@@ -248,10 +248,12 @@ body {
       @apply left-7;
     }
     .timeline-node {
-      @apply left-7;
+      @apply left-7 !important;
     }
     .timeline-content {
-      @apply w-full ml-auto pl-20;
+      @apply w-full ml-auto pl-20 text-left !important;
+      margin-right: 0 !important;
+      margin-left: 0 !important;
     }
   }
 }
@@ -271,3 +273,5 @@ body {
     page-break-after: always;
   }
 }
+
+    
