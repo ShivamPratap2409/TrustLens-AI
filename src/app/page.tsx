@@ -238,7 +238,7 @@ export default function Home() {
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
               What Makes TrustLens AI Unique
             </h2>
-            <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-2">
               {[
                 {
                   icon: <Zap className="h-8 w-8" />,
@@ -259,16 +259,6 @@ export default function Home() {
                   icon: <AreaChart className="h-8 w-8" />,
                   title: 'Interactive Dashboards & Reports',
                   description: 'Visualize trust maturity with dynamic radar and trend charts.',
-                },
-                {
-                  icon: <UserCheck className="h-8 w-8" />,
-                  title: 'No-Code Experience',
-                  description: 'Designed for executives, risk officers, and AI teams — simple, intuitive, and secure.',
-                },
-                {
-                  icon: <Lock className="h-8 w-8" />,
-                  title: 'Secure Cloud Platform',
-                  description: 'Built with enterprise-grade privacy and security controls.',
                 },
               ].map((feature, index) => (
                 <div key={index} className="flex flex-col items-center text-center p-6 rounded-lg bg-card/50">
