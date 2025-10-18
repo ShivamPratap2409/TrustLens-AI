@@ -341,10 +341,10 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-5xl text-center">
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
-              Loved by Teams Building Responsible AI
+              What People Say
             </h2>
             <p className="mt-4 text-lg text-foreground/70">
-              See what leaders in AI governance and compliance have to say.
+              Feedback from colleagues and clients I've worked with.
             </p>
           </div>
 
