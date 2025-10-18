@@ -121,7 +121,7 @@ export default function Home() {
           </Button>
         </div>
       </div>
-      <section className="bg-background py-16 md:py-24 tech-grid-bg">
+      <section className="bg-black py-16 md:py-24">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
@@ -144,7 +144,7 @@ export default function Home() {
               </p>
             </div>
             <div className="mt-12">
-              <Button asChild size="lg" variant="outline" className="text-lg">
+              <Button asChild size="lg" variant="outline" className="text-lg text-white border-white/50 hover:bg-white/10 hover:text-white">
                 <Link href="/assessment">
                   <Search className="mr-2 h-5 w-5" /> Explore the Platform
                 </Link>
