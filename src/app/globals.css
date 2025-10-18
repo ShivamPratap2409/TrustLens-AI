@@ -122,6 +122,35 @@ body {
     background: linear-gradient(45deg, theme(colors.primary / 0.2), theme(colors.accent / 0.2));
     z-index: -1;
   }
+
+  .glow-border {
+    @apply border border-primary/20 shadow-lg transition-all duration-300;
+  }
+  .glow-border:hover {
+    @apply border-primary shadow-[0_0_15px_theme(colors.primary/0.5)];
+  }
+
+  @keyframes scroll {
+    to {
+      transform: translate(calc(-50% - 0.5rem));
+    }
+  }
+
+  .testimonial-scroller {
+    @apply w-full overflow-hidden;
+  }
+
+  .testimonial-scroller-inner {
+    @apply flex gap-4 w-max animate-scroll;
+    animation-duration: 60s; /* Adjust speed */
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+  
+  .testimonial-scroller:hover .testimonial-scroller-inner {
+    animation-play-state: paused;
+  }
+
 }
 
 @media print {

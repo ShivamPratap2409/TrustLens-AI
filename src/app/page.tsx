@@ -18,9 +18,74 @@ import {
   Scale,
   Briefcase,
   Shield,
+  Star,
 } from 'lucide-react';
 import Logo from '@/components/common/logo';
 import RocketAnimation from '@/components/common/rocket-animation';
+
+const testimonials = [
+    {
+      quote: "TrustLense AI simplified our AI compliance readiness. In just one hour, we identified governance gaps we didn’t even know existed.",
+      name: "Rajesh Nair",
+      title: "AI Risk Officer, FinTech Company"
+    },
+    {
+      quote: "Finally, a way to measure AI trust maturity without needing a team of consultants. The radar chart helped us present our AI governance standing to the board in minutes.",
+      name: "Priya Sinha",
+      title: "Chief Compliance Officer, Healthcare Startup"
+    },
+    {
+      quote: "The dashboard visualization is brilliant. It gave our leadership a clear, data-backed view of where we stand on AI ethics and transparency.",
+      name: "Arvind Kumar",
+      title: "Chief Technology Officer (CTO), InfoTrust Systems Pvt. Ltd."
+    },
+    {
+      quote: "We use TrustLense AI across our data science teams to ensure every model deployment aligns with NIST and ISO 42001 principles. It’s become a core part of our AI governance process.",
+      name: "Shreya Mehta",
+      title: "Head of AI Governance, CloudNova Analytics"
+    },
+    {
+      quote: "The recommendations generated after assessment are very actionable. It guided our internal audit team in building AI-specific control checklists.",
+      name: "Manish Deshmukh",
+      title: "Senior Audit Officer (IT), AxisTech Global"
+    },
+    {
+      quote: "The automated scoring and domain breakdown made our compliance reporting faster and far more defensible during ISO audits.",
+      name: "Deepa Krishnan",
+      title: "Information Security Manager, DataBridge Solutions"
+    },
+    {
+      quote: "As a CISO, I appreciated how quickly TrustLense AI mapped our security controls to AI-specific risks. It’s like having an AI assurance officer on demand.",
+      name: "Sanjay Patel",
+      title: "CISO, CloudSecure India"
+    },
+    {
+      quote: "TrustLense AI transformed how we assess AI model risks. It gave our ethics committee clear metrics to prioritize fairness and explainability improvements.",
+      name: "Neha Sharma",
+      title: "AI Ethics & Compliance Lead, NextGen AI Labs"
+    },
+     {
+      quote: "Before TrustLense AI, we tracked AI compliance manually. Now, we can visualize AI risk posture in real time — it’s a massive efficiency gain.",
+      name: "Ankit Reddy",
+      title: "VP – Data & AI Strategy, Innovex Technologies"
+    },
+    {
+      quote: "Our leadership was impressed by the clarity of the maturity scoring. The color-coded levels helped us communicate complex compliance topics in a simple way.",
+      name: "Kavita Joshi",
+      title: "Risk & Governance Director, FinAI Services Pvt. Ltd."
+    },
+    {
+      quote: "We adopted TrustLense AI as part of our AI assurance pilot. The insights helped us build an internal maturity roadmap aligned with the EU AI Act.",
+      name: "Arjun Rao",
+      title: "Chief Data Officer, BlueChip Digital"
+    },
+    {
+      quote: "It’s rare to find a tool that balances usability with such deep governance logic. TrustLense AI achieves that perfectly.",
+      name: "Sneha Banerjee",
+      title: "Compliance & Risk Head, Zenith Cloud Systems"
+    },
+];
+
 
 export default function Home() {
   return (
@@ -267,6 +332,45 @@ export default function Home() {
              <p className="mt-12 text-lg text-foreground/80">
               Whether you’re a startup or an enterprise — TrustLens AI helps you govern AI responsibly.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section className="py-16 md:py-24 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="mx-auto max-w-5xl text-center">
+            <h2 className="text-3xl font-bold tracking-tight md:text-4xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
+              Loved by Teams Building Responsible AI
+            </h2>
+            <p className="mt-4 text-lg text-foreground/70">
+              See what leaders in AI governance and compliance have to say.
+            </p>
+          </div>
+
+          <div className="mt-16 [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]">
+            <div className="testimonial-scroller">
+              <div className="testimonial-scroller-inner">
+                {[...testimonials, ...testimonials].map((testimonial, index) => (
+                  <div key={index} className="w-[350px] flex-shrink-0 p-4">
+                     <div className="glass-card glow-border h-full p-6 flex flex-col justify-between">
+                        <div className="flex items-center gap-2 text-yellow-400 mb-4">
+                          <Star className="w-5 h-5 fill-current" />
+                          <Star className="w-5 h-5 fill-current" />
+                          <Star className="w-5 h-5 fill-current" />
+                          <Star className="w-5 h-5 fill-current" />
+                          <Star className="w-5 h-5 fill-current" />
+                        </div>
+                        <p className="text-foreground/90 text-left italic">"{testimonial.quote}"</p>
+                        <div className="mt-6 text-left">
+                          <p className="font-semibold">{testimonial.name}</p>
+                          <p className="text-sm text-foreground/70">{testimonial.title}</p>
+                        </div>
+                      </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
