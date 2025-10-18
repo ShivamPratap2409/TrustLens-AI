@@ -19,6 +19,10 @@ export default function Home() {
           Measure, visualize, and strengthen the trust in your AI systems.
         </p>
 
+        <p className="mt-6 max-w-2xl text-base text-foreground/70">
+          AI Governance and Maturity Assessment tool that helps organizations evaluate, improve, and report the trustworthiness, ethics, and compliance of their AI systems — aligned with NIST AI RMF, ISO 42001, and the EU AI Act.
+        </p>
+
         <Button
           asChild
           size="lg"
