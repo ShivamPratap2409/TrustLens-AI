@@ -26,9 +26,25 @@ const ParticleBackground: React.FC = () => {
     let animationFrameId: number;
     let particlesArray: Particle[] = [];
 
+    // Define the area where text is, to keep particles away
+    const repelZone = {
+      x: 0,
+      y: 0,
+      width: 0,
+      height: 0,
+      radius: 0
+    };
+
     const setupCanvas = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
+      
+      // Center the repel zone, make it roughly the size of the text content area
+      repelZone.width = canvas.width * 0.5; // 50% of screen width
+      repelZone.height = canvas.height * 0.5; // 50% of screen height
+      repelZone.x = (canvas.width - repelZone.width) / 2;
+      repelZone.y = (canvas.height - repelZone.height) / 2;
+      repelZone.radius = Math.max(repelZone.width, repelZone.height) / 2;
     };
 
     const createParticle = (): Particle => {
@@ -71,6 +87,17 @@ const ParticleBackground: React.FC = () => {
           }
         }
         
+        // Repel from center text area
+        const dxZone = (repelZone.x + repelZone.width / 2) - p.x;
+        const dyZone = (repelZone.y + repelZone.height / 2) - p.y;
+        const distanceZone = Math.sqrt(dxZone*dxZone + dyZone*dyZone);
+        
+        if (distanceZone < repelZone.radius) {
+          const force = (repelZone.radius - distanceZone) / repelZone.radius;
+          p.x -= (dxZone / distanceZone) * force * 0.5;
+          p.y -= (dyZone / distanceZone) * force * 0.5;
+        }
+
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fillStyle = p.color;
