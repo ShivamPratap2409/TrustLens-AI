@@ -12,16 +12,19 @@ export default function Home() {
         <div className="relative z-10 flex w-full max-w-4xl flex-col items-center p-8 md:p-12 text-center">
           <Logo />
 
-          <h1 className="mt-8 text-4xl font-extrabold tracking-tight md:text-6xl bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent whitespace-nowrap">
+          <h1 className="mt-8 text-5xl font-extrabold tracking-tight md:text-7xl bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent whitespace-nowrap font-headline">
             Strengthen AI Systems
           </h1>
 
-          <p className="mt-4 text-lg md:text-xl whitespace-nowrap bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
+          <p className="mt-6 text-lg md:text-xl whitespace-nowrap bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
             Measure, visualize, and strengthen the trust in your AI systems.
           </p>
 
-          <p className="mt-6 max-w-2xl text-base text-foreground/70">
-            TrustLens AI is an AI Governance and Maturity Assessment tool that helps organizations evaluate, improve, and report on the trustworthiness, ethics, and compliance of their AI systems, aligning with standards like the NIST AI RMF, ISO 42001, and the EU AI Act.
+          <p className="mt-4 max-w-2xl text-base text-foreground/70">
+            An AI Governance and Maturity Assessment tool that helps
+            organizations evaluate, improve, and report on the trustworthiness,
+            ethics, and compliance of their AI systems — aligned with NIST AI
+            RMF, ISO 42001, and the EU AI Act.
           </p>
 
           <Button
