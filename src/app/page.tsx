@@ -8,6 +8,12 @@ import {
   Lightbulb,
   BarChartBig,
   Compass,
+  Zap,
+  FileText,
+  ListChecks,
+  AreaChart,
+  UserCheck,
+  Lock,
 } from 'lucide-react';
 import Logo from '@/components/common/logo';
 import RocketAnimation from '@/components/common/rocket-animation';
@@ -149,6 +155,63 @@ export default function Home() {
                   <Compass className="mr-2 h-5 w-5" /> Start My Assessment
                 </Link>
               </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      {/* Key Features Section */}
+      <section className="py-16 md:py-24 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="mx-auto max-w-5xl text-center">
+            <h2 className="text-3xl font-bold tracking-tight md:text-4xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
+              What Makes TrustLens AI Unique
+            </h2>
+            <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+              {[
+                {
+                  icon: <Zap className="h-8 w-8" />,
+                  title: 'Quick AI Maturity Assessment',
+                  description: 'Evaluate your organization’s AI governance in minutes — no technical setup required.',
+                },
+                {
+                  icon: <FileText className="h-8 w-8" />,
+                  title: 'Framework-Aligned',
+                  description: 'Built on NIST AI RMF, ISO 42001, and EU AI Act — ensuring global compliance.',
+                },
+                {
+                  icon: <ListChecks className="h-8 w-8" />,
+                  title: 'Actionable Recommendations',
+                  description: 'Get personalized, step-by-step improvements to enhance AI trustworthiness.',
+                },
+                {
+                  icon: <AreaChart className="h-8 w-8" />,
+                  title: 'Interactive Dashboards & Reports',
+                  description: 'Visualize trust maturity with dynamic radar and trend charts.',
+                },
+                {
+                  icon: <UserCheck className="h-8 w-8" />,
+                  title: 'No-Code Experience',
+                  description: 'Designed for executives, risk officers, and AI teams — simple, intuitive, and secure.',
+                },
+                {
+                  icon: <Lock className="h-8 w-8" />,
+                  title: 'Secure Cloud Platform',
+                  description: 'Built with enterprise-grade privacy and security controls.',
+                },
+              ].map((feature, index) => (
+                <div key={index} className="flex flex-col items-center text-center p-6 rounded-lg bg-card/50">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
+                    {feature.icon}
+                  </div>
+                  <h3 className="mt-4 text-lg font-semibold text-foreground">
+                    {feature.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-foreground/70">
+                    {feature.description}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
