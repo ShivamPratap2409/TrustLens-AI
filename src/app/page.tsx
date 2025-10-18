@@ -233,7 +233,7 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-5xl text-center">
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
-              What Makes TrustLens AI Unique
+              Features
             </h2>
             <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-2">
               {[
