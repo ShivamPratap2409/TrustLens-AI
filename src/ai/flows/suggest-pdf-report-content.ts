@@ -33,14 +33,18 @@ export async function suggestPdfReportContent(input: SuggestPdfReportContentInpu
 // Define the prompt
 const suggestPdfReportContentPrompt = ai.definePrompt({
   name: 'suggestPdfReportContentPrompt',
-  input: {schema: SuggestPdfReportContentInputSchema},
+  input: {schema: z.object({
+    domainScores: z.string(),
+    recommendations: z.string(),
+    clientName: z.string(),
+  })},
   output: {schema: SuggestPdfReportContentOutputSchema},
   prompt: `You are an AI report writer specializing in AI governance and maturity assessments. Your task is to generate suggestions for the content of a PDF report based on the assessment data provided.
 
   Here's the client's assessment data:
   Client Name: {{{clientName}}}
-  Domain Scores: {{JSON domainScores}}
-  Recommendations: {{JSON recommendations}}
+  Domain Scores: {{{domainScores}}}
+  Recommendations: {{{recommendations}}}
 
   Based on this data, suggest several sections that would be valuable to include in the PDF report, including titles and brief descriptions of the content. Focus on key findings, areas for improvement, and the overall maturity level.  Structure the suggestions to be clear, concise, and actionable for executive leadership.
 
@@ -57,7 +61,11 @@ const suggestPdfReportContentFlow = ai.defineFlow(
     outputSchema: SuggestPdfReportContentOutputSchema,
   },
   async input => {
-    const {output} = await suggestPdfReportContentPrompt(input);
+    const {output} = await suggestPdfReportContentPrompt({
+      ...input,
+      domainScores: JSON.stringify(input.domainScores),
+      recommendations: JSON.stringify(input.recommendations),
+    });
     return output!;
   }
 );
