@@ -161,7 +161,7 @@ export default function Home() {
           
           <div className="mx-auto max-w-5xl text-center mt-16 md:mt-24">
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
-              Best for
+              Tool Designed For-
             </h2>
             <p className="mt-4 text-lg text-foreground/70">
               Designed for every stakeholder shaping responsible AI. Hover over a card to see more.
