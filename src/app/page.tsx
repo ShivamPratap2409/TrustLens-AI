@@ -310,7 +310,7 @@ export default function Home() {
               Let's Connect
             </h2>
             <p className="mt-6 text-lg text-foreground/70">
-              Open to collaborations and idea sharing—let's build something great together!
+              let's build something great together!
             </p>
             <p className="mt-8 text-base text-foreground/80">
               Please directly DM me on{' '}
