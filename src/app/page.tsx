@@ -125,12 +125,11 @@ export default function Home() {
       </div>
       <section id="about" className="py-16 md:py-24 bg-background/50 tech-grid-bg">
         <div className="container mx-auto px-4">
-          {/* Who It's For Section */}
-           <div className="mx-auto max-w-5xl text-center mb-16 md:mb-24">
+          <div className="mx-auto max-w-5xl text-center mb-16 md:mb-24">
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
               Who Can Use This?
             </h2>
-             <p className="mt-4 text-lg text-foreground/70">
+            <p className="mt-4 text-lg text-foreground/70">
               Designed for every stakeholder shaping responsible AI.
             </p>
             <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
@@ -169,12 +168,11 @@ export default function Home() {
                 </div>
               ))}
             </div>
-             <p className="mt-12 text-lg text-foreground/80">
+            <p className="mt-12 text-lg text-foreground/80">
               Whether you’re a startup or an enterprise — TrustLens.ai™ helps you govern AI responsibly.
             </p>
           </div>
           
-          {/* About Section */}
           <div className="mx-auto max-w-5xl text-center">
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
               About TrustLens.ai™
