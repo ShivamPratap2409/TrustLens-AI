@@ -8,15 +8,16 @@ export default function Home() {
   return (
     <div className="flex min-h-screen w-full flex-col items-center justify-center p-4 relative overflow-hidden">
       <RocketAnimation />
-      <div className="relative z-10 flex w-full max-w-2xl flex-col items-center p-8 md:p-12 text-center">
+      <div className="relative z-10 flex w-full max-w-4xl flex-col items-center p-8 md:p-12 text-center">
         <Logo />
-        <p className="mt-4 max-w-md text-lg text-foreground/80 md:text-xl">
-          Measure, visualize, and strengthen the trust in your AI systems.
-        </p>
 
         <h1 className="mt-8 text-4xl font-extrabold tracking-tight md:text-6xl bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent whitespace-nowrap">
           Strengthen AI Systems
         </h1>
+
+        <p className="mt-4 text-lg text-foreground/80 md:text-xl whitespace-nowrap">
+          Measure, visualize, and strengthen the trust in your AI systems.
+        </p>
 
         <Button
           asChild
