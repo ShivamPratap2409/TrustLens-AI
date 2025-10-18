@@ -4,7 +4,6 @@ import { suggestPdfReportContent } from '@/ai/flows/suggest-pdf-report-content';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import DomainRadarChart from '@/components/dashboard/domain-radar-chart';
 import ScoreBarChart from '@/components/dashboard/score-bar-chart';
-import { Separator } from '@/components/ui/separator';
 import ReportClient from './report-client';
 import Logo from '@/components/common/logo';
 
