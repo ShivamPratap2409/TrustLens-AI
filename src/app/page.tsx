@@ -14,6 +14,10 @@ import {
   AreaChart,
   UserCheck,
   Lock,
+  Cpu,
+  Scale,
+  Briefcase,
+  Shield,
 } from 'lucide-react';
 import Logo from '@/components/common/logo';
 import RocketAnimation from '@/components/common/rocket-animation';
@@ -31,7 +35,7 @@ export default function Home() {
           </h1>
 
           <p className="mt-6 text-lg md:text-xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent whitespace-nowrap">
-            Measure, visualize, and strengthen your AI systems.
+            Measure, visualize, and strengthen the trust in your AI systems.
           </p>
 
           <p className="mt-4 max-w-2xl text-base text-foreground/70">
@@ -213,6 +217,56 @@ export default function Home() {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+       {/* Who It's For Section */}
+       <section className="py-16 md:py-24 bg-background/50">
+        <div className="container mx-auto px-4">
+          <div className="mx-auto max-w-5xl text-center">
+            <h2 className="text-3xl font-bold tracking-tight md:text-4xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
+              Designed for Every Role in Responsible AI
+            </h2>
+            <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+              {[
+                {
+                  icon: <Briefcase className="h-8 w-8" />,
+                  title: 'Executives & Leadership',
+                  description: 'Get clear visibility into AI governance maturity.',
+                },
+                {
+                  icon: <Scale className="h-8 w-8" />,
+                  title: 'Compliance & Legal Teams',
+                  description: 'Map your AI systems to ISO 42001 and EU AI Act controls.',
+                },
+                {
+                  icon: <Cpu className="h-8 w-8" />,
+                  title: 'AI & Data Teams',
+                  description: 'Identify governance gaps and strengthen trust in your models.',
+                },
+                {
+                  icon: <Shield className="h-8 w-8" />,
+                  title: 'Risk & Security Officers',
+                  description: 'Ensure your AI aligns with regulatory and ethical standards.',
+                },
+              ].map((role, index) => (
+                <div key={index} className="flex flex-col items-center text-center p-6 rounded-lg bg-card/50">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
+                    {role.icon}
+                  </div>
+                  <h3 className="mt-4 text-lg font-semibold text-foreground">
+                    {role.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-foreground/70">
+                    {role.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+             <p className="mt-12 text-lg text-foreground/80">
+              Whether you’re a startup or an enterprise — TrustLens AI helps you govern AI responsibly.
+            </p>
           </div>
         </div>
       </section>
