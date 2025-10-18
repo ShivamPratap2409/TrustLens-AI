@@ -1,3 +1,31 @@
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import Logo from '@/components/common/logo';
+
 export default function Home() {
-  return <></>;
+  return (
+    <div className="flex min-h-screen w-full flex-col items-center justify-center p-4">
+      <div className="glass-card flex w-full max-w-2xl flex-col items-center p-8 md:p-12 text-center">
+        <Logo />
+        <p className="mt-4 max-w-md text-lg text-foreground/80 md:text-xl">
+          Measure, visualize, and strengthen the trust in your AI systems.
+        </p>
+
+        <h1 className="mt-8 text-4xl font-extrabold tracking-tight md:text-6xl bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+          Strengthen AI Trust
+        </h1>
+
+        <Button
+          asChild
+          size="lg"
+          className="mt-12 bg-gradient-to-r from-primary/80 to-accent/80 text-lg font-bold text-primary-foreground transition-all duration-300 hover:scale-105 hover:shadow-lg hover:from-primary hover:to-accent"
+        >
+          <Link href="/assessment">
+            Start Assessment <ArrowRight className="ml-2 h-5 w-5" />
+          </Link>
+        </Button>
+      </div>
+    </div>
+  );
 }
