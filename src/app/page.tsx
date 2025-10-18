@@ -182,7 +182,7 @@ export default function Home() {
                       </div>
                     </div>
                     {/* Back Face */}
-                    <div className="absolute inset-0 h-full w-full rounded-xl bg-card/60 px-6 py-4 text-center text-slate-200 [transform:rotateY(180deg)] [backface-visibility:hidden]">
+                    <div className="absolute inset-0 h-full w-full rounded-xl bg-card px-6 py-4 text-center text-card-foreground [transform:rotateY(180deg)] [backface-visibility:hidden]">
                        <div className="flex h-full flex-col items-center justify-center">
                         <p className="text-base text-foreground/80">
                           {role.description}
@@ -344,5 +344,3 @@ export default function Home() {
     </>
   );
 }
-
-    
