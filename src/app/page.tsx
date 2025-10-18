@@ -15,7 +15,7 @@ export default function Home() {
         </p>
 
         <h1 className="mt-8 text-4xl font-extrabold tracking-tight md:text-6xl bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-          Strengthen AI Trust
+          Strengthen your AI systems
         </h1>
 
         <Button
