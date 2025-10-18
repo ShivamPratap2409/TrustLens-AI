@@ -1,0 +1,91 @@
+:root {
+  --rocket-duration: 25s; /* Longer duration for the entire animation loop */
+  --rocket-delay: 15s;    /* Long delay between loops */
+}
+
+.rocket-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0; /* Ensure it's behind content */
+}
+
+.rocket {
+  position: absolute;
+  left: -5%; /* Start off-screen */
+  bottom: 20%;
+  transform: scale(0.35); /* Make it very small */
+  opacity: 0;
+  animation: projectile-motion var(--rocket-duration) ease-in-out var(--rocket-delay) infinite;
+}
+
+.rocket-svg {
+  filter: blur(1px);
+}
+
+@keyframes projectile-motion {
+  0% {
+    left: -5%;
+    bottom: 20%;
+    transform: rotate(20deg) scale(0.35);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  25% {
+    bottom: 35%; /* Apex of the curve */
+    transform: rotate(0deg) scale(0.35);
+  }
+  50% {
+    left: 105%;
+    bottom: 20%;
+    transform: rotate(-20deg) scale(0.35);
+  }
+  60% {
+    opacity: 0;
+  }
+  100% {
+    left: 105%;
+    bottom: 20%;
+    transform: rotate(-20deg) scale(0.35);
+    opacity: 0;
+  }
+}
+
+/* Flame Animation */
+.flame {
+  transform-origin: 20% 50%;
+  animation: flicker 0.15s ease-in-out infinite alternate;
+}
+
+@keyframes flicker {
+  0% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scaleY(0.9) scaleX(1.1);
+    opacity: 0.8;
+  }
+}
+
+/* Smoke Animation */
+.smoke {
+  animation: smoke-fade 1.5s linear infinite;
+}
+
+@keyframes smoke-fade {
+  0% {
+    transform: translateX(0);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateX(-50px);
+    opacity: 0;
+  }
+}

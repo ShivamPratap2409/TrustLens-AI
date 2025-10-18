@@ -1,3 +1,4 @@
+@import "../components/common/rocket-animation.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
