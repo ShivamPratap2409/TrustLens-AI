@@ -4,23 +4,16 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import {
   ArrowRight,
-  Search,
   Puzzle,
   TrendingUp,
   Lightbulb,
   BarChartBig,
   Compass,
-  Zap,
-  FileText,
-  ListChecks,
-  AreaChart,
-  UserCheck,
-  Lock,
-  Cpu,
-  Scale,
-  Briefcase,
-  Shield,
   Star,
+  Briefcase,
+  Scale,
+  Cpu,
+  Shield,
 } from 'lucide-react';
 import Logo from '@/components/common/logo';
 import RocketAnimation from '@/components/common/rocket-animation';
