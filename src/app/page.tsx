@@ -15,7 +15,7 @@ export default function Home() {
           Strengthen AI Systems
         </h1>
 
-        <p className="mt-4 text-lg text-foreground/80 md:text-xl whitespace-nowrap">
+        <p className="mt-4 text-lg md:text-xl whitespace-nowrap bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
           Measure, visualize, and strengthen the trust in your AI systems.
         </p>
 
