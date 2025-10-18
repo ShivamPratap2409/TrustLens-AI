@@ -35,15 +35,15 @@ const ParticleBackground: React.FC = () => {
       const size = Math.random() * 1.5 + 0.5;
       const x = Math.random() * canvas.width;
       const y = Math.random() * canvas.height;
-      const speedX = Math.random() * 0.4 - 0.2;
-      const speedY = Math.random() * 0.4 - 0.2;
-      const color = `rgba(103, 232, 249, ${Math.random() * 0.5 + 0.2})`; // Cyan with random opacity
+      const speedX = Math.random() * 0.2 - 0.1;
+      const speedY = Math.random() * 0.2 - 0.1;
+      const color = `rgba(103, 232, 249, ${Math.random() * 0.6 + 0.2})`; // Cyan with random opacity
       return { x, y, size, speedX, speedY, color };
     };
 
     const init = () => {
       particlesArray = [];
-      const numberOfParticles = (canvas.width * canvas.height) / 9000;
+      const numberOfParticles = (canvas.width * canvas.height) / 12000;
       for (let i = 0; i < numberOfParticles; i++) {
         particlesArray.push(createParticle());
       }
@@ -65,9 +65,9 @@ const ParticleBackground: React.FC = () => {
           const dx = mouse.current.x - p.x;
           const dy = mouse.current.y - p.y;
           const distance = Math.sqrt(dx * dx + dy * dy);
-          if (distance < 100) {
-            p.x -= dx / 20;
-            p.y -= dy / 20;
+          if (distance < 120) {
+            p.x -= dx / 15;
+            p.y -= dy / 15;
           }
         }
         
@@ -114,7 +114,7 @@ const ParticleBackground: React.FC = () => {
   return (
     <canvas
       ref={canvasRef}
-      className={cn('fixed top-0 left-0 w-full h-full z-0 pointer-events-none')}
+      className={cn('fixed top-0 left-0 w-full h-full z-0 pointer-events-none opacity-70')}
     />
   );
 };
