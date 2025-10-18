@@ -90,7 +90,7 @@ const testimonials = [
 export default function Home() {
   return (
     <>
-      <div className="flex min-h-screen w-full flex-col items-center justify-center p-4 relative overflow-hidden">
+      <div className="flex min-h-screen w-full flex-col items-center justify-center p-4 relative overflow-hidden tech-grid-bg">
         <RocketAnimation />
         <div className="relative z-10 flex w-full max-w-4xl flex-col items-center p-8 md:p-12 text-center">
           <Logo />
@@ -155,7 +155,7 @@ export default function Home() {
       </section>
 
       {/* How It Works Section */}
-      <section className="py-16 md:py-24 bg-background/50">
+      <section className="py-16 md:py-24 bg-background/50 tech-grid-bg">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-5xl text-center">
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
@@ -230,7 +230,7 @@ export default function Home() {
       </section>
       
       {/* Key Features Section */}
-      <section className="py-16 md:py-24 bg-background">
+      <section className="py-16 md:py-24 bg-background tech-grid-bg">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-5xl text-center">
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
@@ -287,7 +287,7 @@ export default function Home() {
       </section>
 
        {/* Who It's For Section */}
-       <section className="py-16 md:py-24 bg-background/50">
+       <section className="py-16 md:py-24 bg-background/50 tech-grid-bg">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-5xl text-center">
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
@@ -337,7 +337,7 @@ export default function Home() {
       </section>
 
       {/* Testimonials Section */}
-      <section className="py-16 md:py-24 bg-background">
+      <section className="py-16 md:py-24 bg-background tech-grid-bg">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-5xl text-center">
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
