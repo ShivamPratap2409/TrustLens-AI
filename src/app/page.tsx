@@ -244,7 +244,7 @@ export default function Home() {
                     <div className={`timeline-node absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-primary/20 bg-primary/10 text-primary transition-all duration-300 group-hover:scale-110 group-hover:border-primary group-hover:shadow-[0_0_15px_theme(colors.primary/0.5)]`}>
                       <Icon className="h-7 w-7" />
                     </div>
-                    <div className={`timeline-content glass-card glow-border w-[calc(50%-4rem)] p-6 ${isEven ? 'mr-auto' : 'ml-auto'}`}>
+                    <div className={`timeline-content glass-card glow-border w-full md:w-[calc(50%-4rem)] lg:w-[calc(40%-4rem)] p-6 ${isEven ? 'mr-auto' : 'ml-auto'}`}>
                       <h3 className="text-lg font-semibold text-foreground">{step.title}</h3>
                       <p className="mt-2 text-sm text-foreground/70">{step.description}</p>
                     </div>
