@@ -120,19 +120,17 @@ export default function Home() {
           </Button>
         </div>
       </div>
-      <section id="about" className="py-16 md:py-24 bg-background/50 tech-grid-bg">
-        <div className="container mx-auto px-4">
+      <section id="about" className="py-16 md:py-24 bg-background/50 tech-grid-bg relative overflow-hidden">
+        <div className="container mx-auto px-4 relative z-10">
           <div className="mx-auto max-w-5xl text-center">
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
               About TrustLens.ai
             </h2>
-            <div className="mt-8 space-y-6 text-left text-lg text-foreground/80">
+             <div className="about-content-wrapper mt-8 rounded-2xl p-8 text-left text-lg text-foreground/80 relative">
               <p>
                In today’s AI-driven world, businesses face growing pressure to ensure that their AI solutions are ethical, secure, transparent, and compliant with global standards. TrustLens.ai™ bridges the gap between technical performance and responsible governance giving decision-makers a clear, data-backed view of their AI maturity.
               </p>
-              <ul className="space-y-4 pl-4">
-              </ul>
-              <p>
+              <p className='mt-4'>
                Our goal: to make AI governance visual, intelligent, and accessible empowering every organization to build ethical, transparent, and compliant AI systems.
               </p>
             </div>
@@ -140,7 +138,7 @@ export default function Home() {
           
           <div className="mx-auto max-w-5xl text-center mt-16 md:mt-24">
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
-              Who Can Use This?
+              Best for
             </h2>
             <p className="mt-4 text-lg text-foreground/70">
               Designed for every stakeholder shaping responsible AI. Hover over a card to see more.
@@ -322,7 +320,7 @@ export default function Home() {
               Let's Connect
             </h2>
             <p className="mt-6 text-lg text-foreground/70">
-              let's build something great together!
+             let's build something great together!
             </p>
             <div className="mt-8 flex justify-center gap-6">
               <Link href="#" className="text-foreground/70 hover:text-primary transition-colors">
