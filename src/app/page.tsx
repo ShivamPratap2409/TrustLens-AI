@@ -39,8 +39,7 @@ const testimonials = [
       title: "Chief Compliance Officer, Healthcare Startup"
     },
     {
-      quote: "The dashboard visualization is brilliant. It gave our leadership a clear, data-backed view of where we stand on AI ethics and transparency.",
-      name: "Arvind Kumar",
+      quote: "The dashboard visualization is brilliant. It gave our leadership a clear, data-backed view of where we stand on AI ethics and transparency.",_id: "Arvind Kumar",
       title: "Chief Technology Officer (CTO), InfoTrust Systems Pvt. Ltd."
     },
     {
@@ -126,7 +125,57 @@ export default function Home() {
       </div>
       <section id="about" className="py-16 md:py-24 bg-background/50 tech-grid-bg">
         <div className="container mx-auto px-4">
-          <div className="mx-auto max-w-3xl text-center">
+          {/* Who It's For Section */}
+           <div className="mx-auto max-w-5xl text-center mb-16 md:mb-24">
+            <h2 className="text-3xl font-bold tracking-tight md:text-4xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
+              Who Can Use This?
+            </h2>
+             <p className="mt-4 text-lg text-foreground/70">
+              Designed for every stakeholder shaping responsible AI.
+            </p>
+            <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+              {[
+                {
+                  icon: <Briefcase className="h-8 w-8" />,
+                  title: 'Executives & Leadership',
+                  description: 'Get clear visibility into AI governance maturity.',
+                },
+                {
+                  icon: <Scale className="h-8 w-8" />,
+                  title: 'Compliance & Legal Teams',
+                  description: 'Map your AI systems to ISO 42001 and EU AI Act controls.',
+                },
+                {
+                  icon: <Cpu className="h-8 w-8" />,
+                  title: 'AI & Data Teams',
+                  description: 'Identify governance gaps and strengthen trust in your models.',
+                },
+                {
+                  icon: <Shield className="h-8 w-8" />,
+                  title: 'Risk & Security Officers',
+                  description: 'Ensure your AI aligns with regulatory and ethical standards.',
+                },
+              ].map((role, index) => (
+                <div key={index} className="glass-card glow-border flex flex-col items-center text-center p-6">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
+                    {role.icon}
+                  </div>
+                  <h3 className="mt-4 text-lg font-semibold text-foreground">
+                    {role.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-foreground/70">
+                    {role.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+             <p className="mt-12 text-lg text-foreground/80">
+              Whether you’re a startup or an enterprise — TrustLens.ai™ helps you govern AI responsibly.
+            </p>
+          </div>
+          
+          {/* About Section */}
+          <div className="mx-auto max-w-5xl text-center">
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
               About TrustLens.ai™
             </h2>
@@ -135,10 +184,27 @@ export default function Home() {
                 TrustLens.ai™ is an AI Governance and Maturity Assessment platform that empowers organizations to measure, visualize, and continuously enhance the trustworthiness of their AI systems.
               </p>
               <p>
-               Using outcome-based assessments and industry frameworks like NIST AI RMF, ISO 42001, and the EU AI Act, TrustLens.ai provides real-time maturity scoring, actionable AI-powered recommendations, and beautiful dashboards with one-click PDF reports.
+               In today’s AI-driven world, businesses face growing pressure to ensure that their AI solutions are ethical, secure, transparent, and compliant with global standards. TrustLens.ai™ bridges the gap between technical performance and responsible governance — giving decision-makers a clear, data-backed view of their AI maturity.
               </p>
               <p>
-               Our goal is to make AI governance simple, visual, and accessible — enabling every organization to build ethical, transparent, and compliant AI systems.
+               Using outcome-based assessments and frameworks like NIST AI RMF, ISO 42001, and the EU AI Act, TrustLens.ai™ provides:
+              </p>
+              <ul className="space-y-4 pl-4">
+                <li className="flex items-start gap-3">
+                  <span className="text-primary pt-1">⚙️</span>
+                  <span><span className="font-semibold">Real-time maturity scoring</span></span>
+                </li>
+                 <li className="flex items-start gap-3">
+                  <span className="text-primary pt-1">💡</span>
+                  <span><span className="font-semibold">Actionable, AI-powered recommendations</span></span>
+                </li>
+                 <li className="flex items-start gap-3">
+                  <span className="text-primary pt-1">📊</span>
+                  <span><span className="font-semibold">Beautiful dashboards and one-click PDF reports</span></span>
+                </li>
+              </ul>
+              <p>
+               Our goal is simple: to make AI governance visual, intelligent, and accessible — empowering every organization to build ethical, transparent, and compliant AI systems.
               </p>
             </div>
           </div>
@@ -216,56 +282,6 @@ export default function Home() {
                 </Link>
               </Button>
             </div>
-          </div>
-        </div>
-      </section>
-      
-       {/* Who It's For Section */}
-       <section className="py-16 md:py-24 bg-background/50 tech-grid-bg">
-        <div className="container mx-auto px-4">
-          <div className="mx-auto max-w-5xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight md:text-4xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
-              Who Can Use This?
-            </h2>
-            <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
-              {[
-                {
-                  icon: <Briefcase className="h-8 w-8" />,
-                  title: 'Executives & Leadership',
-                  description: 'Get clear visibility into AI governance maturity.',
-                },
-                {
-                  icon: <Scale className="h-8 w-8" />,
-                  title: 'Compliance & Legal Teams',
-                  description: 'Map your AI systems to ISO 42001 and EU AI Act controls.',
-                },
-                {
-                  icon: <Cpu className="h-8 w-8" />,
-                  title: 'AI & Data Teams',
-                  description: 'Identify governance gaps and strengthen trust in your models.',
-                },
-                {
-                  icon: <Shield className="h-8 w-8" />,
-                  title: 'Risk & Security Officers',
-                  description: 'Ensure your AI aligns with regulatory and ethical standards.',
-                },
-              ].map((role, index) => (
-                <div key={index} className="flex flex-col items-center text-center p-6 rounded-lg bg-card/50">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
-                    {role.icon}
-                  </div>
-                  <h3 className="mt-4 text-lg font-semibold text-foreground">
-                    {role.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-foreground/70">
-                    {role.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-             <p className="mt-12 text-lg text-foreground/80">
-              Whether you’re a startup or an enterprise — TrustLens.ai helps you govern AI responsibly.
-            </p>
           </div>
         </div>
       </section>
