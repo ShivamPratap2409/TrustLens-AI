@@ -159,6 +159,33 @@ body {
     animation-play-state: paused;
   }
 
+  .lensflare-container {
+    @apply absolute inset-0 w-full h-full overflow-hidden pointer-events-none;
+    z-index: 1;
+  }
+
+  .lensflare {
+    @apply absolute w-[800px] h-[800px] -translate-x-1/2 -translate-y-1/2 opacity-20;
+    animation: move-lensflare 20s linear infinite;
+  }
+
+  @keyframes move-lensflare {
+    0% {
+      transform: translate(-100%, -100%) rotate(0deg);
+    }
+    25% {
+      transform: translate(100%, -50%) rotate(90deg);
+    }
+    50% {
+      transform: translate(100%, 100%) rotate(180deg);
+    }
+    75% {
+      transform: translate(-50%, 100%) rotate(270deg);
+    }
+    100% {
+      transform: translate(-100%, -100%) rotate(360deg);
+    }
+  }
 }
 
 @media print {
