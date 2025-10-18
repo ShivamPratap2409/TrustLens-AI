@@ -121,7 +121,7 @@ export default function Home() {
           </Button>
         </div>
       </div>
-      <section className="bg-background py-16 md:py-24">
+      <section className="bg-background py-16 md:py-24 tech-grid-bg">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">

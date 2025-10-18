@@ -130,6 +130,14 @@ body {
     @apply border-primary shadow-[0_0_15px_theme(colors.primary/0.5)];
   }
 
+  .tech-grid-bg {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.1) 1px, transparent 1px),
+      linear-gradient(to right, hsl(var(--border) / 0.1) 1px, transparent 1px);
+    background-size: 4rem 4rem;
+    background-position: -0.5rem -0.5rem;
+  }
+
   @keyframes scroll {
     to {
       transform: translate(calc(-50% - 0.5rem));
