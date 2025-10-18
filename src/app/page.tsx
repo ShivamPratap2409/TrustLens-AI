@@ -6,7 +6,7 @@ import Logo from '@/components/common/logo';
 export default function Home() {
   return (
     <div className="flex min-h-screen w-full flex-col items-center justify-center p-4">
-      <div className="glass-card flex w-full max-w-2xl flex-col items-center p-8 md:p-12 text-center">
+      <div className="flex w-full max-w-2xl flex-col items-center p-8 md:p-12 text-center">
         <Logo />
         <p className="mt-4 max-w-md text-lg text-foreground/80 md:text-xl">
           Measure, visualize, and strengthen the trust in your AI systems.
