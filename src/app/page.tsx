@@ -124,7 +124,7 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-5xl text-center">
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
-              About TrustLens.ai™
+              About TrustLens.ai
             </h2>
             <div className="mt-8 space-y-6 text-left text-lg text-foreground/80">
               <p>
@@ -310,7 +310,7 @@ export default function Home() {
               Let's Connect
             </h2>
             <p className="mt-6 text-lg text-foreground/70">
-              If you're working with Azure, AWS, GCP, or OCI and need help managing or improving your cloud setup, I'd love to connect. Open to collaborations and idea sharing—let's build something great together!
+              Open to collaborations and idea sharing—let's build something great together!
             </p>
             <p className="mt-8 text-base text-foreground/80">
               Please directly DM me on{' '}
