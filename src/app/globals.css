@@ -97,8 +97,11 @@ body {
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground tech-grid-bg;
-    min-height: 100vh;
+    @apply bg-background text-foreground;
+  }
+  
+  body:not(.pdf-capture) {
+    @apply tech-grid-bg;
   }
 }
 
@@ -153,10 +156,8 @@ body {
   }
 
   .testimonial-scroller-inner {
-    @apply flex gap-4 w-max animate-scroll;
-    animation-duration: 60s; /* Adjust speed */
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
+    @apply flex gap-4 w-max;
+    animation: scroll 60s linear infinite;
   }
   
   .testimonial-scroller:hover .testimonial-scroller-inner {
@@ -266,16 +267,47 @@ body {
   body {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+    background-color: hsl(var(--background));
   }
   .no-print {
     display: none !important;
   }
   .print-container {
-    padding: 2rem;
+    padding: 0;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
   }
   .page-break {
     page-break-after: always;
   }
+  .glass-card, .card {
+    box-shadow: none !important;
+    border: 1px solid hsl(var(--border));
+    background: hsl(var(--card));
+  }
+  .recharts-responsive-container, .recharts-wrapper {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  .recharts-surface {
+    overflow: visible;
+  }
+  text {
+    fill: hsl(var(--foreground)) !important;
+  }
+}
+
+.pdf-capture .print-container {
+  padding: 2rem;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+.pdf-capture .page-break {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  border-top: 1px dashed hsl(var(--border));
 }
 
     
+
