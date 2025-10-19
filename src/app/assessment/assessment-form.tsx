@@ -21,7 +21,6 @@ import { domains, questions } from '@/lib/data';
 import type { AssessmentResult } from '@/lib/types';
 import QuestionCard from './question-card';
 import { ArrowLeft, ArrowRight, Send } from 'lucide-react';
-import { generateActionableRecommendations } from '@/ai/flows/generate-actionable-recommendations';
 import { Checkbox } from '@/components/ui/checkbox';
 
 const userInfoSchema = z.object({
@@ -110,7 +109,7 @@ export default function AssessmentForm() {
 
   const prevStep = () => setStep((prev) => prev - 1);
 
-  const calculateResults = async (data: FormValues) => {
+  const calculateResults = (data: FormValues) => {
     const assessedDomains = domains.filter(d => data.domainIds.includes(d.id));
 
     const scores = assessedDomains.map(domain => {
@@ -142,38 +141,19 @@ export default function AssessmentForm() {
     else if (overallMaturity > 40) maturityLevel = 'Defined';
     else if (overallMaturity > 20) maturityLevel = 'Developing';
 
-    const recommendations = [];
-    for (const score of scores) {
-        if (score.score < 70) {
-            try {
-                const aiResult = await generateActionableRecommendations({
-                    domainName: score.domainName,
-                    maturityScore: score.score,
-                    assessmentResponses: JSON.stringify(data.answers),
-                });
-                recommendations.push({
-                    domainId: score.domainId,
-                    domainName: score.domainName,
-                    recommendations: aiResult.recommendations,
-                });
-            } catch (error) {
-                console.error(`Failed to generate recommendations for ${score.domainName}`, error);
-            }
-        }
-    }
-
-    return { scores, overallMaturity, maturityLevel, recommendations };
+    // Recommendations will be generated on the recommendations page
+    return { scores, overallMaturity, maturityLevel };
   };
 
-  const onSubmit = async (data: FormValues) => {
+  const onSubmit = (data: FormValues) => {
     setIsSubmitting(true);
     toast({
         title: 'Analyzing your results...',
-        description: 'This may take a moment. Please wait.',
+        description: 'Redirecting to your dashboard.',
     });
 
     try {
-      const { scores, overallMaturity, maturityLevel, recommendations } = await calculateResults(data);
+      const { scores, overallMaturity, maturityLevel } = calculateResults(data);
       
       const finalResult: AssessmentResult = {
         id: `res_${Date.now()}`,
@@ -185,17 +165,14 @@ export default function AssessmentForm() {
         scores,
         overallMaturity,
         maturityLevel,
-        recommendations,
+        recommendations: [], // Start with empty recommendations
         createdAt: new Date().toISOString(),
+        assessmentResponses: data.answers, // Save the responses for later
       };
 
       localStorage.setItem('latestAssessmentResult', JSON.stringify(finalResult));
       
       console.log('Assessment Submitted:', finalResult);
-      toast({
-        title: 'Assessment Submitted!',
-        description: 'Redirecting to your dashboard...',
-      });
       router.push('/dashboard');
     } catch (error) {
         console.error('Failed to process assessment:', error);

@@ -18,7 +18,6 @@ export type Question = {
 export type Answer = {
   questionId: string;
   score: number;
-  comment: string;
 };
 
 export type UserInfo = {
@@ -47,4 +46,5 @@ export type AssessmentResult = {
   maturityLevel: 'Ad-hoc' | 'Developing' | 'Defined' | 'Managed' | 'Optimized';
   recommendations: Recommendation[];
   createdAt: string;
+  assessmentResponses?: Answer[];
 };
