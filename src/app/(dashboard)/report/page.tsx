@@ -1,32 +1,107 @@
+'use client';
+
+import { useState, useEffect } from 'react';
 import PageHeader from '@/components/common/page-header';
-import { mockAssessmentResult } from '@/lib/data';
 import { suggestPdfReportContent } from '@/ai/flows/suggest-pdf-report-content';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import DomainRadarChart from '@/components/dashboard/domain-radar-chart';
 import ScoreBarChart from '@/components/dashboard/score-bar-chart';
 import ReportClient from './report-client';
 import Logo from '@/components/common/logo';
+import { mockAssessmentResult } from '@/lib/data';
+import type { AssessmentResult } from '@/lib/types';
+import { Skeleton } from '@/components/ui/skeleton';
 
-export default async function ReportPage() {
-  const { userInfo, scores, recommendations, overallMaturity, maturityLevel } = mockAssessmentResult;
+function ReportSkeleton() {
+  return (
+    <div>
+      <div className="no-print mb-8 flex justify-between items-center">
+        <div className="space-y-2">
+            <Skeleton className="h-9 w-64" />
+            <Skeleton className="h-6 w-96" />
+        </div>
+        <Skeleton className="h-11 w-40" />
+      </div>
+      <Card className="p-8 shadow-2xl">
+        <div className="text-center mb-12">
+            <div className="flex justify-center mb-4"><Skeleton className="h-8 w-32" /></div>
+            <Skeleton className="h-10 w-3/4 mx-auto" />
+            <Skeleton className="h-7 w-1/2 mx-auto mt-2" />
+            <Skeleton className="h-5 w-1/4 mx-auto mt-1" />
+        </div>
+        <Card className="glass-card mb-8">
+            <CardHeader><CardTitle>Executive Summary</CardTitle></CardHeader>
+            <CardContent className="space-y-4">
+                <Skeleton className="h-6 w-full" />
+                <Skeleton className="h-6 w-full" />
+                <Skeleton className="h-6 w-3/4" />
+            </CardContent>
+        </Card>
+        <div className="h-8" /> 
+        <Skeleton className="h-8 w-1/3 mb-6" />
+        <div className="grid grid-cols-1 gap-8 print:grid-cols-2">
+            <Skeleton className="h-96 w-full" />
+            <Skeleton className="h-96 w-full" />
+        </div>
+      </Card>
+    </div>
+  )
+}
 
-  // Prepare data for GenAI flow
-  const domainScores = scores.reduce((acc, score) => {
-    acc[score.domainName] = score.score;
-    return acc;
-  }, {} as Record<string, number>);
+export default function ReportPage() {
+  const [assessmentResult, setAssessmentResult] = useState<AssessmentResult | null>(null);
+  const [suggestedSections, setSuggestedSections] = useState<string[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
-  const recommendationMap = recommendations.reduce((acc, rec) => {
-    acc[rec.domainName] = rec.recommendations;
-    return acc;
-  }, {} as Record<string, string[]>);
+  useEffect(() => {
+    const loadData = async () => {
+      setIsLoading(true);
+      let result: AssessmentResult;
+      try {
+        const savedResult = localStorage.getItem('latestAssessmentResult');
+        result = savedResult ? JSON.parse(savedResult) : mockAssessmentResult;
+        setAssessmentResult(result);
+      } catch (error) {
+        console.error("Failed to load assessment from local storage", error);
+        result = mockAssessmentResult;
+        setAssessmentResult(result);
+      }
 
-  const { suggestedSections } = await suggestPdfReportContent({
-    clientName: userInfo.companyName,
-    domainScores,
-    recommendations: recommendationMap,
-  });
+      if (result) {
+        const domainScores = result.scores.reduce((acc, score) => {
+          acc[score.domainName] = score.score;
+          return acc;
+        }, {} as Record<string, number>);
 
+        const recommendationMap = result.recommendations.reduce((acc, rec) => {
+          acc[rec.domainName] = rec.recommendations;
+          return acc;
+        }, {} as Record<string, string[]>);
+
+        try {
+            const aiContent = await suggestPdfReportContent({
+                clientName: result.userInfo.companyName,
+                domainScores,
+                recommendations: recommendationMap,
+            });
+            setSuggestedSections(aiContent.suggestedSections);
+        } catch (aiError) {
+            console.error("Failed to generate AI content", aiError);
+            setSuggestedSections(["An error occurred while generating the report summary."]);
+        }
+      }
+      setIsLoading(false);
+    };
+
+    loadData();
+  }, []);
+
+  if (isLoading || !assessmentResult) {
+    return <ReportSkeleton />;
+  }
+
+  const { userInfo, scores, recommendations, overallMaturity, maturityLevel } = assessmentResult;
+  
   return (
     <div>
       <div className="no-print mb-8 flex justify-between items-center">
