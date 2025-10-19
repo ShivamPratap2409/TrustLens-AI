@@ -3,20 +3,19 @@
 import { useFormContext } from 'react-hook-form';
 import type { Question } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { FormControl, FormField, FormItem, FormLabel } from '@/components/ui/form';
+import { FormControl, FormItem, FormLabel } from '@/components/ui/form';
 import { Slider } from '@/components/ui/slider';
 import { Info } from 'lucide-react';
+import { ControllerRenderProps } from 'react-hook-form';
 
 interface QuestionCardProps {
   question: Question;
-  index: number;
+  field: ControllerRenderProps<any, string>;
 }
 
-export default function QuestionCard({ question, index }: QuestionCardProps) {
-  const { control, watch } = useFormContext();
-  // Ensure we watch the correct answer. Fallback to a default if it doesn't exist yet.
-  const answer = watch(`answers.${index}`);
-  const score = answer ? answer.score : 3;
+export default function QuestionCard({ question, field }: QuestionCardProps) {
+  const { setValue } = useFormContext();
+  const score = field.value?.score ?? 3;
 
   const maturityLevels: { [key: number]: string } = {
     1: 'Ad-hoc',
@@ -24,6 +23,10 @@ export default function QuestionCard({ question, index }: QuestionCardProps) {
     3: 'Defined',
     4: 'Managed',
     5: 'Optimized',
+  };
+
+  const handleSliderChange = (newScore: number[]) => {
+    setValue(field.name, { questionId: question.id, score: newScore[0] }, { shouldValidate: true });
   };
 
   return (
@@ -36,33 +39,27 @@ export default function QuestionCard({ question, index }: QuestionCardProps) {
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        <FormField
-          control={control}
-          name={`answers.${index}.score`}
-          render={({ field: { value, onChange } }) => (
-            <FormItem>
-              <div className="flex justify-between items-center">
-                <FormLabel>Maturity Score</FormLabel>
-                <span className="font-bold text-lg text-primary">{value}</span>
-              </div>
-              <FormControl>
-                <Slider
-                  min={1}
-                  max={5}
-                  step={1}
-                  value={[value]}
-                  onValueChange={(vals) => onChange(vals[0])}
-                />
-              </FormControl>
-               <div className="flex justify-between text-xs text-muted-foreground">
-                <span>1 (Ad-hoc)</span>
-                <span>3 (Defined)</span>
-                <span>5 (Optimized)</span>
-              </div>
-              <p className="text-center font-medium text-accent pt-1">{maturityLevels[value]}</p>
-            </FormItem>
-          )}
-        />
+        <FormItem>
+          <div className="flex justify-between items-center">
+            <FormLabel>Maturity Score</FormLabel>
+            <span className="font-bold text-lg text-primary">{score}</span>
+          </div>
+          <FormControl>
+            <Slider
+              min={1}
+              max={5}
+              step={1}
+              value={[score]}
+              onValueChange={handleSliderChange}
+            />
+          </FormControl>
+          <div className="flex justify-between text-xs text-muted-foreground">
+            <span>1 (Ad-hoc)</span>
+            <span>3 (Defined)</span>
+            <span>5 (Optimized)</span>
+          </div>
+          <p className="text-center font-medium text-accent pt-1">{maturityLevels[score]}</p>
+        </FormItem>
       </CardContent>
     </Card>
   );

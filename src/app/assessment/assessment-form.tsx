@@ -18,12 +18,11 @@ import {
 } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
 import { domains, questions } from '@/lib/data';
-import type { Answer, Question as QuestionType, UserInfo, AssessmentResult } from '@/lib/types';
+import type { AssessmentResult } from '@/lib/types';
 import QuestionCard from './question-card';
 import { ArrowLeft, ArrowRight, Send } from 'lucide-react';
 import { generateActionableRecommendations } from '@/ai/flows/generate-actionable-recommendations';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Card } from '@/components/ui/card';
 
 const userInfoSchema = z.object({
   companyName: z.string().min(2, 'Company name is required.'),
@@ -208,6 +207,8 @@ export default function AssessmentForm() {
         setIsSubmitting(false);
     }
   };
+  
+  const relevantQuestions = questions.filter(q => watchedDomainIds.includes(q.domainId));
 
   return (
     <FormProvider {...methods}>
@@ -314,9 +315,6 @@ export default function AssessmentForm() {
         {step === 2 && (
           <div className="space-y-12 animate-in fade-in duration-500">
             {questionsByDomain.map(({domainId, domainName, questions: domainQs}) => {
-                 // Find the starting index for this domain's questions
-                const questionStartIndex = questions.filter(q => selectedDomainIds.indexOf(q.domainId) < selectedDomainIds.indexOf(domainId)).length;
-
                 return (
                     <div key={domainId}>
                         <h2 className="text-2xl font-semibold text-center mb-4">
@@ -324,17 +322,17 @@ export default function AssessmentForm() {
                         </h2>
                         <p className="text-center text-muted-foreground mb-8">Rate your maturity for each of the following outcomes on a scale of 1 to 5.</p>
                         <div className="space-y-8">
-                        {domainQs.map((question, index) => {
-                            const overallIndex = questionStartIndex + index;
+                        {domainQs.map((question) => {
+                            const overallIndex = relevantQuestions.findIndex(q => q.id === question.id);
                             return (
                                 <FormField
                                     key={question.id}
                                     control={control}
                                     name={`answers.${overallIndex}`}
-                                    render={() => (
+                                    render={({ field }) => (
                                         <QuestionCard 
                                             question={question}
-                                            index={overallIndex} 
+                                            field={field} 
                                         />
                                     )}
                                 />
