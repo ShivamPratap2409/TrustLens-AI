@@ -1,3 +1,5 @@
+'use client';
+
 import PageHeader from '@/components/common/page-header';
 import {
   Table,
@@ -10,42 +12,76 @@ import {
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
-
-// Mock data for multiple submissions
-const mockSubmissions = [
-  {
-    clientId: 'client-123',
-    clientName: 'FinSecure Corp',
-    contactEmail: 'contact@finsecure.com',
-    createdAt: '2025-10-18T12:15:00Z',
-    maturityLevel: 'Defined',
-  },
-  {
-    clientId: 'client-456',
-    clientName: 'HealthWell AI',
-    contactEmail: 'data@healthwell.ai',
-    createdAt: '2025-10-17T09:30:00Z',
-    maturityLevel: 'Developing',
-  },
-  {
-    clientId: 'client-789',
-    clientName: 'RetailBot Inc.',
-    contactEmail: 'support@retailbot.com',
-    createdAt: '2025-10-16T18:45:00Z',
-    maturityLevel: 'Managed',
-  },
-];
+import { useEffect, useState } from 'react';
+import type { AssessmentResult } from '@/lib/types';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const levelColorMap = {
   'Ad-hoc': 'destructive',
   'Developing': 'secondary',
   'Defined': 'default',
   'Managed': 'outline',
-  'Optimized': 'default', // would be nice to have a different color
+  'Optimized': 'default',
 } as const;
 
+function AdminPageSkeleton() {
+  return (
+    <div className="space-y-8">
+      <div className="space-y-2">
+        <Skeleton className="h-9 w-64" />
+        <Skeleton className="h-6 w-96" />
+      </div>
+      <Card className="glass-card">
+        <CardContent className="p-6">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Client Name</TableHead>
+                <TableHead>Contact Email</TableHead>
+                <TableHead>Submission Date</TableHead>
+                <TableHead>Maturity Level</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {[...Array(3)].map((_, i) => (
+                <TableRow key={i}>
+                  <TableCell><Skeleton className="h-5 w-32" /></TableCell>
+                  <TableCell><Skeleton className="h-5 w-48" /></TableCell>
+                  <TableCell><Skeleton className="h-5 w-24" /></TableCell>
+                  <TableCell><Skeleton className="h-6 w-20" /></TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
 
 export default function AdminPage() {
+  const [submissions, setSubmissions] = useState<AssessmentResult[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    try {
+      const savedResult = localStorage.getItem('latestAssessmentResult');
+      if (savedResult) {
+        // In a real app, this would be a list fetched from a database.
+        // For now, we'll just show the one result from local storage.
+        setSubmissions([JSON.parse(savedResult)]);
+      }
+    } catch (error) {
+      console.error("Failed to load submissions from local storage", error);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  if (isLoading) {
+    return <AdminPageSkeleton />;
+  }
+
   return (
     <div className="space-y-8">
       <PageHeader
@@ -65,22 +101,32 @@ export default function AdminPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {mockSubmissions.map((submission) => (
-                  <TableRow key={submission.clientId} className="cursor-pointer hover:bg-muted/20">
-                    <TableCell>
-                      <Link href={`/dashboard?clientId=${submission.clientId}`} className="hover:underline">
-                        <div className="font-medium">{submission.clientName}</div>
-                      </Link>
-                    </TableCell>
-                    <TableCell>{submission.contactEmail}</TableCell>
-                    <TableCell>{new Date(submission.createdAt).toLocaleDateString()}</TableCell>
-                    <TableCell>
-                      <Badge variant={levelColorMap[submission.maturityLevel as keyof typeof levelColorMap] || 'default'}>
-                        {submission.maturityLevel}
-                      </Badge>
+                {submissions.length > 0 ? (
+                  submissions.map((submission) => (
+                    <TableRow key={submission.id} className="cursor-pointer hover:bg-muted/20">
+                      <TableCell>
+                        {/* In a multi-user app, you'd link to a specific client's dashboard.
+                            For this single-user demo, we link to the main dashboard. */}
+                        <Link href={`/dashboard`} className="hover:underline">
+                          <div className="font-medium">{submission.userInfo.companyName}</div>
+                        </Link>
+                      </TableCell>
+                      <TableCell>{submission.userInfo.contactEmail}</TableCell>
+                      <TableCell>{new Date(submission.createdAt).toLocaleDateString()}</TableCell>
+                      <TableCell>
+                        <Badge variant={levelColorMap[submission.maturityLevel as keyof typeof levelColorMap] || 'default'}>
+                          {submission.maturityLevel}
+                        </Badge>
+                      </TableCell>
+                    </TableRow>
+                  ))
+                ) : (
+                  <TableRow>
+                    <TableCell colSpan={4} className="text-center text-muted-foreground py-8">
+                      No assessment submissions found.
                     </TableCell>
                   </TableRow>
-                ))}
+                )}
               </TableBody>
             </Table>
         </CardContent>
