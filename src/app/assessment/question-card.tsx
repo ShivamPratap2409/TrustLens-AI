@@ -14,7 +14,9 @@ interface QuestionCardProps {
 
 export default function QuestionCard({ question, index }: QuestionCardProps) {
   const { control, watch } = useFormContext();
-  const score = watch(`answers.${index}.score`);
+  // Ensure we watch the correct answer. Fallback to a default if it doesn't exist yet.
+  const answer = watch(`answers.${index}`);
+  const score = answer ? answer.score : 3;
 
   const maturityLevels: { [key: number]: string } = {
     1: 'Ad-hoc',
