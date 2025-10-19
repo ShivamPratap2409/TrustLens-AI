@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import PageHeader from '@/components/common/page-header';
 import { suggestPdfReportContent } from '@/ai/flows/suggest-pdf-report-content';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -48,52 +48,81 @@ function ReportSkeleton() {
   )
 }
 
+function AISummary({ assessmentResult }: { assessmentResult: AssessmentResult }) {
+  const [suggestedSections, setSuggestedSections] = useState<string[]>([]);
+  const [isAiLoading, setIsAiLoading] = useState(true);
+
+  useEffect(() => {
+    const generateAiContent = async () => {
+      if (!assessmentResult) return;
+      
+      setIsAiLoading(true);
+
+      const domainScores = assessmentResult.scores.reduce((acc, score) => {
+        acc[score.domainName] = score.score;
+        return acc;
+      }, {} as Record<string, number>);
+
+      const recommendationMap = assessmentResult.recommendations.reduce((acc, rec) => {
+        acc[rec.domainName] = rec.recommendations;
+        return acc;
+      }, {} as Record<string, string[]>);
+
+      try {
+        const aiContent = await suggestPdfReportContent({
+          clientName: assessmentResult.userInfo.companyName,
+          domainScores,
+          recommendations: recommendationMap,
+        });
+        setSuggestedSections(aiContent.suggestedSections);
+      } catch (aiError) {
+        console.error("Failed to generate AI content", aiError);
+        setSuggestedSections(["An error occurred while generating the report summary."]);
+      } finally {
+        setIsAiLoading(false);
+      }
+    };
+
+    generateAiContent();
+  }, [assessmentResult]);
+
+  if (isAiLoading) {
+    return (
+      <div className="space-y-4">
+        <Skeleton className="h-6 w-full" />
+        <Skeleton className="h-6 w-full" />
+        <Skeleton className="h-6 w-3/4" />
+      </div>
+    )
+  }
+
+  return (
+    <>
+      {suggestedSections.map((section, index) => (
+        <p key={index}>{section}</p>
+      ))}
+    </>
+  );
+}
+
+
 export default function ReportPage() {
   const [assessmentResult, setAssessmentResult] = useState<AssessmentResult | null>(null);
-  const [suggestedSections, setSuggestedSections] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const loadData = async () => {
-      setIsLoading(true);
-      let result: AssessmentResult;
-      try {
-        const savedResult = localStorage.getItem('latestAssessmentResult');
-        result = savedResult ? JSON.parse(savedResult) : mockAssessmentResult;
-        setAssessmentResult(result);
-      } catch (error) {
-        console.error("Failed to load assessment from local storage", error);
-        result = mockAssessmentResult;
-        setAssessmentResult(result);
-      }
-
-      if (result) {
-        const domainScores = result.scores.reduce((acc, score) => {
-          acc[score.domainName] = score.score;
-          return acc;
-        }, {} as Record<string, number>);
-
-        const recommendationMap = result.recommendations.reduce((acc, rec) => {
-          acc[rec.domainName] = rec.recommendations;
-          return acc;
-        }, {} as Record<string, string[]>);
-
-        try {
-            const aiContent = await suggestPdfReportContent({
-                clientName: result.userInfo.companyName,
-                domainScores,
-                recommendations: recommendationMap,
-            });
-            setSuggestedSections(aiContent.suggestedSections);
-        } catch (aiError) {
-            console.error("Failed to generate AI content", aiError);
-            setSuggestedSections(["An error occurred while generating the report summary."]);
-        }
-      }
-      setIsLoading(false);
-    };
-
-    loadData();
+    setIsLoading(true);
+    let result: AssessmentResult;
+    try {
+      const savedResult = localStorage.getItem('latestAssessmentResult');
+      result = savedResult ? JSON.parse(savedResult) : mockAssessmentResult;
+      setAssessmentResult(result);
+    } catch (error) {
+      console.error("Failed to load assessment from local storage", error);
+      result = mockAssessmentResult;
+      setAssessmentResult(result);
+    }
+    setIsLoading(false);
   }, []);
 
   if (isLoading || !assessmentResult) {
@@ -132,9 +161,7 @@ export default function ReportPage() {
                 The overall maturity score is <span className="font-bold text-primary">{overallMaturity.toFixed(1)}%</span>, 
                 placing the organization at the <span className="font-bold text-accent">{maturityLevel}</span> level.
               </p>
-              {suggestedSections.map((section, index) => (
-                <p key={index}>{section}</p>
-              ))}
+              <AISummary assessmentResult={assessmentResult} />
             </CardContent>
           </Card>
           
