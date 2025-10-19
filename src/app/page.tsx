@@ -22,6 +22,9 @@ import Logo from '@/components/common/logo';
 import RocketAnimation from '@/components/common/rocket-animation';
 import Lensflare from '@/components/common/lens-flare';
 import Header from '@/components/common/header';
+import { useInView } from '@/hooks/use-in-view';
+import { cn } from '@/lib/utils';
+
 
 const testimonials = [
     {
@@ -110,7 +113,29 @@ const howItWorksSteps = [
 ];
 
 
+const Section = ({ id, children, className }: { id?: string; children: React.ReactNode; className?: string }) => {
+  const { ref, inView } = useInView({
+    triggerOnce: true,
+    threshold: 0.1,
+  });
+
+  return (
+    <section
+      ref={ref}
+      id={id}
+      className={cn(
+        "py-16 md:py-24 bg-transparent transition-opacity duration-1000 ease-in",
+        inView ? "opacity-100" : "opacity-0",
+        className
+      )}
+    >
+      {children}
+    </section>
+  );
+};
+
 export default function Home() {
+  const { ref: timelineRef, inView: timelineInView } = useInView({ triggerOnce: true, threshold: 0.1 });
   return (
     <>
       <Header />
@@ -143,7 +168,7 @@ export default function Home() {
           </Button>
         </div>
       </div>
-      <section id="about" className="py-16 md:py-24 bg-background/50 relative overflow-hidden">
+      <Section id="about" className="relative overflow-hidden">
         <div className="container mx-auto px-4 relative z-10">
           <div className="mx-auto max-w-5xl text-center">
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
@@ -219,10 +244,10 @@ export default function Home() {
             </p>
           </div>
         </div>
-      </section>
+      </Section>
 
       {/* How It Works Section */}
-      <section id="how-it-works" className="py-16 md:py-24 bg-background/50">
+      <Section id="how-it-works">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-5xl text-center">
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
@@ -233,18 +258,21 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="relative mt-16">
+          <div ref={timelineRef} className={cn("relative mt-16", timelineInView ? 'timeline-active' : '')}>
             <div className="timeline-axis absolute left-1/2 top-0 h-full w-0.5 -translate-x-1/2 bg-primary/20" />
-            <div className="space-y-16">
+            <div className="space-y-4">
               {howItWorksSteps.map((step, index) => {
                 const isEven = index % 2 === 0;
                 const Icon = step.icon;
                 return (
-                  <div key={index} className="timeline-item group relative flex justify-center">
+                  <div key={index} className="timeline-item group relative flex items-center min-h-[150px]">
                     <div className={`timeline-node absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-primary/20 bg-primary/10 text-primary transition-all duration-300 group-hover:scale-110 group-hover:border-primary group-hover:shadow-[0_0_15px_theme(colors.primary/0.5)]`}>
                       <Icon className="h-7 w-7" />
                     </div>
-                    <div className={`timeline-content glass-card glow-border w-full md:w-[calc(40%)] p-6 ${isEven ? 'md:mr-[calc(50%+2rem)]' : 'md:ml-[calc(50%+2rem)]'}`}>
+                    <div className={cn(
+                      "timeline-content glass-card glow-border w-full md:w-[calc(45%)] p-6",
+                       isEven ? 'md:mr-auto md:ml-0' : 'md:ml-auto md:mr-0'
+                    )}>
                       <h3 className="text-lg font-semibold text-foreground">{step.title}</h3>
                       <p className="mt-2 text-sm text-foreground/70">{step.description}</p>
                     </div>
@@ -262,10 +290,10 @@ export default function Home() {
             </Button>
           </div>
         </div>
-      </section>
+      </Section>
 
       {/* Testimonials Section */}
-      <section id="testimonials" className="py-16 md:py-24 bg-background">
+      <Section id="testimonials">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-5xl text-center">
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl bg-gradient-to-r from-primary/90 to-accent/90 bg-clip-text text-transparent">
@@ -301,10 +329,10 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </section>
+      </Section>
 
       {/* Let's Connect Section */}
-      <section id="connect" className="py-16 md:py-24 bg-background/80">
+      <Section id="connect">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-4xl font-bold tracking-tight md:text-5xl">
@@ -329,7 +357,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </section>
+      </Section>
     </>
   );
 }
